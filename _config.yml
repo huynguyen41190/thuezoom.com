@@ -7,7 +7,7 @@ collections:
     permalink: /san-pham/:slug
   chuyenmuc:
     output: true
-    permalink: /chuyen-muc/:name
+    permalink: /chuyen-muc/:slug
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
