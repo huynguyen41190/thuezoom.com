@@ -5,7 +5,7 @@ layout: null
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thuezoom.com/</loc></url>
   <url><loc>https://thuezoom.com/blog/</loc></url>
-  {% for p in site.posts %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endfor %}
-  {% for p in site.sanpham %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endfor %}
+  {% for p in site.posts %}{% unless p.noindex %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endunless %}{% endfor %}
+  {% for p in site.sanpham %}{% unless p.noindex %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endunless %}{% endfor %}
   {% for p in site.chuyenmuc %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endfor %}
 </urlset>
