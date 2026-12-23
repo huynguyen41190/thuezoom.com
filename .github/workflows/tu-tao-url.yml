@@ -2,7 +2,7 @@ name: Tu tao URL
 on:
   push:
     branches: [main]
-    paths: ['_posts/**', '_sanpham/**', '.github/**']
+    paths: ['_posts/**', '_sanpham/**', '_chuyenmuc/**', '.github/**']
   workflow_dispatch:
 permissions:
   contents: write
