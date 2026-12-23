@@ -77,6 +77,14 @@ content:
       - { name: hotline, label: Hotline, type: string }
       - { name: email, label: Email, type: string }
       - { name: zalo, label: Link Zalo, type: string }
+  - name: uytin
+    label: Ảnh uy tín (trang chủ)
+    type: file
+    path: _data/uytin.yml
+    fields:
+      - { name: chung_nhan, label: Ảnh chứng nhận, type: image, list: true }
+      - { name: danh_gia, label: "Ảnh phản hồi khách (che số điện thoại)", type: image, list: true }
+      - { name: khach_hang, label: Logo khách hàng, type: image, list: true }
   - name: lienhe
     label: Form liên hệ
     type: file
