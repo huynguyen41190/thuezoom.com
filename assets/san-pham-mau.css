@@ -1,0 +1,46 @@
+/* Trang gói thuê, bố cục kiểu trang giá Stripe */
+body:has(.sp){background:#fff}
+.sp-ten{text-align:center;max-width:820px;margin:48px auto 56px}
+.sp-ten h1{display:block;text-wrap:balance;font-size:clamp(28px,4vw,40px);line-height:1.25;letter-spacing:-.02em;margin:0;font-weight:700}
+.sp-ten p{text-wrap:balance;margin:4px 0 26px;font-size:clamp(20px,2.8vw,28px);line-height:1.4;letter-spacing:-.01em;color:var(--ink-soft)}
+.sp-nut{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.sp .btn{border-radius:6px}
+.sp-vien{border:1px solid var(--line);color:var(--brand-deep);background:#fff}
+.sp-vien:hover{border-color:var(--brand)}
+.sp-the{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.sp-the::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 25%,#fff),var(--brand),color-mix(in srgb,var(--brand) 65%,#7a1fe0))}
+.sp-trai{padding:30px 36px 30px 46px}
+.sp-trai h2{margin:0 0 12px;font-size:22px}
+.sp-mota{margin:0 0 22px}.sp-mota>:first-child{margin-top:0}.sp-mota>:last-child{margin-bottom:0}
+.sp-mota li{margin:0 0 4px}
+.sp-phai{background:color-mix(in srgb,var(--brand) 5%,#fff);border-left:1px solid var(--line);padding:30px}
+.sp-phai p{margin:0}
+.sp-gia{color:var(--ink-soft)}.sp-gia strong{font-size:40px;line-height:1.1;color:var(--ink)}
+.sp-nho{color:var(--ink-soft);font-size:15px;margin-top:4px!important}
+.sp-phai dl{margin:18px 0 0;font-size:15px}
+.sp-phai dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.sp-phai dt{color:var(--ink-soft)}.sp-phai dd{margin:0;font-weight:600;text-align:right}
+.sp-khoi{margin-top:64px}.sp-khoi>h2{font-size:26px;letter-spacing:-.01em;margin:0 0 20px}
+.sp-tn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.sp-tn li{border-top:1px solid var(--line);padding-top:16px}
+.sp-tn b{display:block;margin-bottom:4px}.sp-tn span{color:var(--ink-soft);font-size:15px}
+.sp-buoc{counter-reset:b}.sp-buoc li::before{counter-increment:b;content:"0" counter(b);display:block;color:var(--brand);font-weight:700;margin-bottom:6px}
+.sp-goi{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sp-goi a{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;align-items:center;padding:16px 24px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.sp-goi a:first-child{border-top:0}
+.sp-goi a:hover,.sp-goi a[aria-current]{background:color-mix(in srgb,var(--brand) 5%,#fff)}
+.sp-goi a[aria-current]{box-shadow:inset 4px 0 0 var(--brand)}
+.sp-goi span{color:var(--ink-soft)}
+.sp-goi i{font-style:normal;font-size:15px;font-weight:600;color:var(--brand-deep);min-width:80px;text-align:right}
+.sp .faq{max-width:none;margin:0}
+@media (max-width:760px){
+.sp-ten{margin:28px auto 32px}
+.sp-the{grid-template-columns:minmax(0,1fr)}
+.sp-phai{order:-1;border-left:0;border-bottom:1px solid var(--line);padding:22px 22px 22px 30px}
+.sp-trai{padding:24px 22px 24px 30px}
+.sp-tn{grid-template-columns:minmax(0,1fr);gap:16px}
+.sp-khoi{margin-top:44px}
+.sp-goi a{grid-template-columns:1fr auto;gap:2px 12px;padding:14px 18px}
+.sp-goi strong{grid-column:2;grid-row:1;text-align:right}
+.sp-goi i{grid-column:2;grid-row:2}
+}
