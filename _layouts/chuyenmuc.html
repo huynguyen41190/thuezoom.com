@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="wrap page with-side"><div class="bl-main">
+<div class="wrap page">
   <header class="bl-head">
     <nav class="bl-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/blog/">Bài viết</a></nav>
     <h1>{{ page.title }}</h1>
@@ -11,6 +11,4 @@ layout: default
   {% assign ten_file = page.path | split: "/" | last %}{% assign ds = site.posts | where: "chuyenmuc", ten_file %}
   <div class="bl-grid">{% for b in ds %}{% include the-bai.html b=b %}{% endfor %}</div>
   {% if ds.size == 0 %}<p>Chuyên mục này chưa có bài.</p>{% endif %}
-</div>
-{% include sidebar.html %}
 </div>
