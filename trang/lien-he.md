@@ -1,8 +1,11 @@
 ---
-title: "Liên hệ"
-description: "Liên hệ ThueZoom.com: hotline, Zalo, email và địa chỉ đơn vị vận hành."
+title: Liên hệ
 permalink: /mau-trang/lien-he/
+published: true
 noindex: true
+description: >-
+  Liên hệ ThueZoom.com: hotline, Zalo, email và địa chỉ đơn vị vận hành. Hỗ trợ
+  24/7.
 ---
 **%congty%**\
 Mã số thuế: %mst%\
