@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<div class="container"><article class="card">
+  <h1>{{ page.title }}</h1>
+  <p><b>{{ page.gia }}</b></p>
+  {% if page.anh %}<img src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
+  {{ content }}
+  <a class="btn" href="https://app.onezoom.vn/create">Thuê ngay</a>
+</article></div>
