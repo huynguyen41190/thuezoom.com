@@ -65,18 +65,14 @@ content:
     type: file
     path: _data/cauhinh.yml
     fields:
-      - { name: gtm, label: "Google Tag Manager (GTM-...)", type: string }
-      - { name: ga4, label: "GA4 (G-...) - để trống nếu đã gắn GA4 trong Tag Manager", type: string }
-      - { name: ads, label: "Google Ads (AW-...) - để trống nếu đã gắn trong Tag Manager", type: string }
-      - { name: pixel, label: "Meta Pixel ID (chỉ số)", type: string }
-      - { name: clarity, label: "Microsoft Clarity ID", type: string }
-      - { name: gsc, label: "Mã xác minh Search Console (chỉ phần content)", type: string }
-      - { name: cong_ty, label: Tên công ty, type: string }
+      - { name: cong_ty, label: Tên công ty, description: "Thông tin công ty: hiện ở trang chủ, Liên hệ và chính sách", type: string }
       - { name: mst, label: Mã số thuế, type: string }
       - { name: dia_chi, label: Địa chỉ, type: string }
-      - { name: hotline, label: Hotline, type: string }
+      - { name: hotline, label: Hotline, description: "Liên hệ: chỉ nhập số, viết liền", type: string }
       - { name: email, label: Email, type: string }
-      - { name: zalo, label: Link Zalo, type: string }
+      - { name: zalo, label: Link Zalo, description: "Dạng https://zalo.me/...", type: string }
+      - { name: gtm, label: "Google Tag Manager (GTM-...)", description: "Đo lường: GA4, Google Ads, Meta Pixel, Clarity đều gắn trong Tag Manager", type: string }
+      - { name: gsc, label: Mã xác minh Search Console, description: "Dự phòng, không bắt buộc. Chỉ dán phần content của thẻ meta", type: string }
   - name: uytin
     label: Ảnh uy tín (trang chủ)
     type: file
