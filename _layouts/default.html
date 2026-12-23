@@ -6,7 +6,7 @@
 <title>{{ page.title | escape }}</title>
 <meta name="description" content="{{ page.description | escape }}">
 <link rel="canonical" href="https://thuezoom.com{{ page.url }}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
 <meta name="theme-color" content="#1E7FE6">
 
 <meta property="og:type" content="website">
