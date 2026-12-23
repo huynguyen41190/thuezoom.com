@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.title | escape }}</title>
-<meta name="description" content="{{ page.description | escape }}">
+{% assign mo_ta = page.description %}{% if page.layout == "chuyenmuc" %}{% assign mo_ta_chung = "Bài viết chuyên mục " | append: page.title | append: " tại ThueZoom.com." %}{% assign mo_ta = page.description | default: mo_ta_chung %}{% endif %}
+<meta name="description" content="{{ mo_ta | escape }}">
 <link rel="canonical" href="https://thuezoom.com{{ page.url }}">
 <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
 <meta name="theme-color" content="#1E7FE6">
