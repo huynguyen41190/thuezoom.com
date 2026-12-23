@@ -72,6 +72,7 @@ content:
       - { name: hotline, label: Hotline, description: "Nhập số viết liền. Viết bài gõ: %hotline%", type: string }
       - { name: email, label: Email, description: "Viết bài gõ: %email%", type: string }
       - { name: zalo, label: Link Zalo, description: "Dạng https://zalo.me/... Viết bài gõ: %zalo%", type: string }
+      - { name: mau_chinh, label: Màu chủ đạo, description: "Mã màu dạng #1E7FE6. Nên chọn màu đậm để chữ trắng trên nút dễ đọc", type: string }
       - { name: gtm, label: "Google Tag Manager (GTM-...)", description: "Đo lường: GA4, Google Ads, Meta Pixel, Clarity đều gắn trong Tag Manager", type: string }
       - { name: gsc, label: Mã xác minh Search Console, description: "Dự phòng, không bắt buộc. Chỉ dán phần content của thẻ meta", type: string }
   - name: uytin
