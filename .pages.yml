@@ -82,9 +82,9 @@ content:
     type: file
     path: _data/uytin.yml
     fields:
-      - { name: chung_nhan, label: Ảnh chứng nhận, type: image, list: true }
-      - { name: danh_gia, label: "Ảnh phản hồi khách (che số điện thoại)", type: image, list: true }
-      - { name: khach_hang, label: Logo khách hàng, type: image, list: true }
+      - { name: chung_nhan, label: Ảnh chứng nhận, description: "Nên dùng ảnh ngang 1200 × 850 px, JPG hoặc PNG, dưới 500 KB", type: image, list: true }
+      - { name: danh_gia, label: "Ảnh phản hồi khách (che số điện thoại)", description: "Nên dùng ảnh dọc 1080 × 1350 px, các ảnh cùng một cỡ, dưới 500 KB", type: image, list: true }
+      - { name: khach_hang, label: Logo khách hàng, description: "Nên dùng logo ngang 400 × 200 px, PNG nền trong hoặc nền trắng, dưới 200 KB", type: image, list: true }
   - name: lienhe
     label: Form liên hệ
     type: file
