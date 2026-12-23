@@ -4,29 +4,31 @@ layout: default
 <link rel="stylesheet" href="/assets/san-pham.css?v={{ site.time | date: '%s' }}">
 <div class="wrap page sp">
   <nav class="bl-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/san-pham/">Gói thuê</a> › {{ page.so_nguoi }} người, {{ page.thoi_gian }}</nav>
-  <div class="sp-dau">
-    <header class="sp-ten">
-      <h1>{{ page.title }}</h1>
-      <p>Không cần tài khoản Zoom. Thanh toán xong, thường có link họp trong khoảng 1 phút.</p>
-    </header>
-    <aside class="card sp-mua">
-      <p class="sp-gia"><strong>{{ page.gia }}</strong> <span>/ {{ page.thoi_gian }}</span></p>
+  <header class="sp-ten">
+    <h1>{{ page.title }}.</h1>
+    <p>Không cần tài khoản Zoom. Thanh toán xong, thường có link họp trong khoảng 1 phút.</p>
+    <div class="sp-nut">
+      <a class="btn btn-primary" data-cta="product" href="https://app.onezoom.vn/create">Thuê gói này ›</a>
+      <a class="btn sp-vien" data-cta="product-zalo" href="{{ site.data.cauhinh.zalo }}" rel="noopener">Cần tư vấn? Nhắn Zalo</a>
+    </div>
+  </header>
+
+  <section class="sp-the">
+    <div class="sp-trai">
+      <h2>Gói này phù hợp khi nào</h2>
+      <div class="bl-body sp-mota">{% include noidung.html %}</div>
+      <a class="btn btn-primary" data-cta="product" href="https://app.onezoom.vn/create">Thuê ngay ›</a>
+    </div>
+    <div class="sp-phai">
+      <p class="sp-gia"><strong>{{ page.gia }}</strong> / {{ page.thoi_gian }}</p>
       <p class="sp-nho">Đã gồm VAT, có xuất hóa đơn</p>
-      <a class="btn btn-primary" data-cta="product" href="https://app.onezoom.vn/create">Thuê gói này</a>
-      <a class="sp-hoi" data-cta="product-zalo" href="{{ site.data.cauhinh.zalo }}" rel="noopener">Cần tư vấn? Nhắn Zalo</a>
       <dl>
         <div><dt>Sức chứa</dt><dd>{{ page.so_nguoi }} người</dd></div>
         <div><dt>Thời gian dùng</dt><dd>{{ page.thoi_gian }}</dd></div>
         <div><dt>Thanh toán</dt><dd>Mã QR ngân hàng</dd></div>
         <div><dt>Hỗ trợ</dt><dd>24/7 qua Zalo</dd></div>
       </dl>
-    </aside>
-    {% if page.anh and page.anh != "" %}<img class="sp-anh" src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
-  </div>
-
-  <section class="sp-khoi">
-    <h2>Gói này phù hợp khi nào</h2>
-    <div class="card bl-body sp-mota">{% include noidung.html %}</div>
+    </div>
   </section>
 
   <section class="sp-khoi">
@@ -48,9 +50,9 @@ layout: default
   </section>
 
   <section class="sp-khoi">
-    <h2>So sánh các gói</h2>
+    <h2>Các gói khác</h2>
     <div class="sp-goi">{% assign ds = site.sanpham | sort: "thu_tu" %}{% for g in ds %}
-      <a href="{{ g.url }}"{% if g.url == page.url %} aria-current="page"{% endif %}><b>{{ g.so_nguoi }} người</b><span>{{ g.thoi_gian }}</span><strong>{{ g.gia }}</strong></a>{% endfor %}
+      <a href="{{ g.url }}"{% if g.url == page.url %} aria-current="page"{% endif %}><b>{{ g.so_nguoi }} người</b><span>{{ g.thoi_gian }}</span><strong>{{ g.gia }}</strong><i aria-hidden="true">{% if g.url == page.url %}Đang xem{% else %}Xem gói ›{% endif %}</i></a>{% endfor %}
     </div>
   </section>
 
