@@ -105,3 +105,16 @@ content:
           - { name: n300, label: Giá 300 người, type: string }
           - { name: n500, label: Giá 500 người, type: string }
           - { name: n1000, label: Giá 1000 người, type: string }
+  - name: trang
+    label: Trang (bản thử)
+    type: collection
+    path: trang
+    filename: "{primary}.md"
+    view: { primary: title }
+    fields:
+      - { name: title, label: Tiêu đề, type: string, required: true }
+      - { name: permalink, label: Đường dẫn, description: "Ví dụ /gioi-thieu/ (không dấu, có / ở đầu và cuối)", type: string, required: true }
+      - { name: published, label: Đăng công khai, type: boolean, default: true }
+      - { name: noindex, label: Không cho Google index, type: boolean, default: true }
+      - { name: description, label: Mô tả SEO, type: text }
+      - { name: body, label: Nội dung, type: rich-text }
