@@ -13,19 +13,7 @@ layout: default
     </div>
   </header>
 
-  <div id="gia">{% assign ds = site.sanpham | where: "so_nguoi", page.so | sort: "thu_tu" %}{% for g in ds %}
-    <section class="sp-the">
-      <div class="sp-trai">
-        <h2>Gói {{ g.thoi_gian }}</h2>
-        <p class="sp-mota">{% if g.thoi_gian == "2 giờ" %}Cho một buổi học, họp hoặc phỏng vấn ngắn.{% else %}Dùng 24 giờ tính từ lúc tạo phòng thành công, hợp sự kiện dài hoặc nhiều buổi trong ngày.{% endif %}</p>
-        <a class="btn btn-primary" href="https://app.onezoom.vn/create">Thuê gói {{ g.thoi_gian }} ›</a>
-      </div>
-      <div class="sp-phai">
-        <p class="sp-gia"><strong>{{ g.gia }}</strong> / {{ g.thoi_gian }}</p>
-        <p class="sp-nho">Đã gồm VAT, có xuất hóa đơn</p>
-      </div>
-    </section>{% endfor %}
-  </div>
+  {% assign so = page.so %}{% include gia-mau.html %}
 
   <section class="sp-khoi">
     <h2>Phòng {{ page.so }} người hợp với</h2>
