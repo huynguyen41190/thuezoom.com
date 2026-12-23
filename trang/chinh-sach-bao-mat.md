@@ -1,8 +1,9 @@
 ---
 title: "Chính sách bảo mật"
 description: "Cách ThueZoom.com sử dụng thông tin khi bạn liên hệ tư vấn và hỗ trợ."
-permalink: /mau-trang/chinh-sach-bao-mat/
-noindex: true
+permalink: /chinh-sach-bao-mat/
+published: true
+noindex: false
 ---
 thuezoom.com không yêu cầu tài khoản. Việc đặt phòng và thanh toán diễn ra trên app.onezoom.vn.
 
