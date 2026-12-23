@@ -1,0 +1,27 @@
+{% assign c = site.data.cauhinh %}{% assign u = site.data.uytin %}
+<section class="section section-white">
+  <div class="wrap">
+    <h2>Vì sao yên tâm thuê</h2>
+    <div class="steps hm-tin">
+      <div><h3>Hoàn tiền rõ ràng</h3><p>Lỗi không khắc phục được thì hoàn tiền phần thời gian chưa dùng. <a href="/thanh-toan-hoan-tien/">Xem chính sách</a></p></div>
+      <div><h3>Hỗ trợ 24/7</h3><p>Nhắn <a href="{{ c.zalo }}" data-cta="trust-zalo" rel="noopener">Zalo</a> hoặc gọi <a href="tel:{{ c.hotline }}">{{ c.hotline }}</a>, kể cả khi đang họp.</p></div>
+      <div><h3>Có hóa đơn VAT</h3><p>Giá niêm yết đã gồm VAT, xuất hóa đơn cho doanh nghiệp.</p></div>
+    </div>
+    <div class="hm-dv">
+      <b>Đơn vị vận hành</b>
+      <p>{{ c.cong_ty }}<br>Mã số thuế: {{ c.mst }}<br>Địa chỉ: {{ c.dia_chi }}</p>
+    </div>
+  </div>
+</section>
+{% assign co = u.chung_nhan | join: "" %}{% if co != "" %}
+<section class="section"><div class="wrap"><h2>Chứng nhận</h2>
+  <div class="hm-anh">{% for i in u.chung_nhan %}{% if i != "" %}<img src="{{ i }}" alt="Chứng nhận {{ forloop.index }}" loading="lazy">{% endif %}{% endfor %}</div>
+</div></section>{% endif %}
+{% assign co = u.danh_gia | join: "" %}{% if co != "" %}
+<section class="section"><div class="wrap"><h2>Khách hàng phản hồi</h2>
+  <div class="hm-anh">{% for i in u.danh_gia %}{% if i != "" %}<img src="{{ i }}" alt="Phản hồi của khách hàng {{ forloop.index }}" loading="lazy">{% endif %}{% endfor %}</div>
+</div></section>{% endif %}
+{% assign co = u.khach_hang | join: "" %}{% if co != "" %}
+<section class="section"><div class="wrap"><h2>Khách hàng đã thuê</h2>
+  <div class="hm-anh hm-logo">{% for i in u.khach_hang %}{% if i != "" %}<img src="{{ i }}" alt="Logo khách hàng {{ forloop.index }}" loading="lazy">{% endif %}{% endfor %}</div>
+</div></section>{% endif %}
