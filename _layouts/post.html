@@ -3,7 +3,7 @@ layout: default
 ---
 <div class="wrap page with-side"><article class="card">
   <h1>{{ page.title }}</h1>
-  <small>{{ page.date | date: "%d/%m/%Y" }}</small>
+  <small>{{ page.date | date: "%d/%m/%Y" }} · Đăng bởi {% if page.tac_gia and page.tac_gia != "Đội ngũ ThueZoom.com" %}{{ page.tac_gia | escape }}{% else %}<a href="/tac-gia/">Đội ngũ ThueZoom.com</a>{% endif %}</small>
   {{ content }}
 </article>
 <style>.toc{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}.toc b{display:block;margin-bottom:6px}.toc ul{margin:0;padding-left:18px}.toc li.cap3{margin-left:16px}</style>
