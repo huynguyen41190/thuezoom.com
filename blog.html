@@ -1,0 +1,13 @@
+---
+layout: default
+title: Bài viết - ThueZoom
+permalink: /blog/
+---
+<div class="wrap page"><div class="card">
+  <h1>Bài viết</h1>
+  {% assign cms = site.chuyenmuc | sort: "title" %}
+  <p>{% for c in cms %}<a href="{{ c.url }}">{{ c.title }}</a> &nbsp; {% endfor %}</p>
+  <ul>
+  {% for b in site.posts %}<li><a href="{{ b.url }}">{{ b.title }}</a></li>{% endfor %}
+  </ul>
+</div></div>
