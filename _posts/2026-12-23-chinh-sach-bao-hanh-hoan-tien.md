@@ -13,4 +13,4 @@ Phòng được bảo hành trong suốt thời gian thuê.
 
 Nếu lỗi không khắc phục được, bạn được hoàn lại tiền phần thời gian chưa dùng.
 
-Xem đầy đủ tại [Thanh toán và hoàn tiền](/thanh-toan-hoan-tien/).
+Xem đầy đủ tại [Thanh toán và hoàn tiền](/thanh-toan-hoan-tien).
