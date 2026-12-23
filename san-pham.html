@@ -1,0 +1,24 @@
+---
+layout: default
+title: "Gói thuê phòng Zoom theo giờ, theo ngày - ThueZoom"
+description: "Danh sách gói thuê phòng Zoom 100, 300, 500, 1000 người theo giờ hoặc theo ngày. Không cần tài khoản Zoom, giá đã gồm VAT."
+permalink: /san-pham/
+---
+<section class="section">
+  <div class="wrap">
+    <h1>Gói thuê phòng Zoom</h1>
+    <p class="intro">Chọn gói có sức chứa lớn hơn số người dự kiến một chút để không ai bị chặn ngoài phòng.</p>
+    {% assign ds = site.sanpham | sort: "thu_tu" %}
+    <div class="prices">
+      {% for sp in ds %}
+      <div class="price-row">
+        <div class="cap"><b>{{ sp.so_nguoi }}</b><span>người</span></div>
+        <p class="row-name"><a href="{{ sp.url }}">{{ sp.ten_goi }}</a><small>Dùng trong {{ sp.thoi_gian }}</small></p>
+        <div class="amount">{{ sp.gia }}</div>
+        <a href="https://app.onezoom.vn/create" class="btn btn-primary btn-small" data-cta="price-{{ sp.so_nguoi }}">Thuê gói này</a>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="price-note">Giá đã gồm VAT. Cần thuê nhiều ngày, <a href="https://zalo.me/onezoom" data-cta="price-zalo" rel="noopener">nhắn Zalo để được báo giá</a>.</p>
+  </div>
+</section>
