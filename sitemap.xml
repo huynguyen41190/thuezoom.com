@@ -1,7 +1,11 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://thuezoom.com/</loc>
-    <lastmod>2026-11-03</lastmod>
-  </url>
+  <url><loc>https://thuezoom.com/</loc></url>
+  <url><loc>https://thuezoom.com/blog/</loc></url>
+  {% for p in site.posts %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endfor %}
+  {% for p in site.sanpham %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endfor %}
+  {% for p in site.chuyenmuc %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endfor %}
 </urlset>
