@@ -1,4 +1,5 @@
 ---
+published: true
 title: "Thuê Zoom 500 người 1 ngày"
 gia: "320.000₫"
 thu_tu: 4
