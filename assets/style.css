@@ -10,6 +10,13 @@
   --radius-lg:20px;
   --radius-sm:10px;
   --wrap:1120px;
+  /* CỠ CHỮ TRANG BÀI VIẾT - muốn đổi thì sửa số ở đây */
+  --co-tieude:32px;
+  --co-demuc:24px;
+  --co-noidung:18px;
+  --co-cotben:15px;
+  --co-cotben-tieude:16px;
+  --co-bailienquan:14px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -323,3 +330,12 @@ input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radiu
 .side .bv-nho span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4}
 .side-toc{order:0}
 .side-toc .toc{margin:0;padding:0;border:0;background:none}
+
+/* Áp dụng cỡ chữ khai báo ở đầu file */
+.bl-post h1{font-size:clamp(26px,3.6vw,var(--co-tieude))}
+.bl-body{font-size:var(--co-noidung)}
+.bl-body h2{font-size:var(--co-demuc)}
+.side{font-size:var(--co-cotben)}
+.side h2,.side .toc b{font-size:var(--co-cotben-tieude)}
+.side .bv-nho span{font-size:var(--co-bailienquan)}
+@media (max-width:720px){.bl-body{font-size:calc(var(--co-noidung) - 1px)}.bl-body h2{font-size:calc(var(--co-demuc) - 2px)}}
