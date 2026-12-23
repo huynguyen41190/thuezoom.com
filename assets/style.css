@@ -200,4 +200,4 @@ input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radiu
 
 .nav-links a,.brand{white-space:nowrap}
 @media (max-width:980px){.nav-links{gap:14px}.nav-links a:not(.btn){font-size:14px}}
-@media (max-width:800px){.nav-links a:not(.btn){display:none}}
+@media (max-width:900px){.nav-links a:not(.btn){display:none}}
