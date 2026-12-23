@@ -1,0 +1,6 @@
+muc:
+  - { ten: "Bảng giá", link: "/#banggia" }
+  - { ten: "Bài viết", link: "/blog/" }
+  - { ten: "FAQ", link: "/#faq" }
+  - { ten: "Đánh giá", link: "/#danhgia" }
+  - { ten: "Liên hệ", link: "/#lienhe" }
