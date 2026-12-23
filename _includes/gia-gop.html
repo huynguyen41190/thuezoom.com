@@ -1,0 +1,24 @@
+{% assign ds = "100,300,500,1000" | split: "," %}
+<section class="gm" id="gia">
+  <div class="gm-trai">
+    <div class="sp-moc" role="group" aria-label="Chọn số người">{% for s in ds %}<button type="button" data-so="{{ s }}" aria-pressed="{% if s == "100" %}true{% else %}false{% endif %}">{{ s }} người</button>{% endfor %}</div>
+    <h2>Chọn thời gian thuê</h2>
+    {% for s in ds %}{% assign k = "n" | append: s %}<div class="gm-nut" data-nhom="{{ s }}"{% if s != "100" %} hidden{% endif %}>{% for r in site.data.gia_mau.hang %}{% if r[k] and r[k] != "" %}<button type="button" data-tg="{{ r.tg }}" data-gia="{{ r[k] }}₫" aria-pressed="{% if r.tg == "1 ngày" %}true{% else %}false{% endif %}">{{ r.tg }}</button>{% endif %}{% endfor %}</div>{% endfor %}
+    <p class="sp-nho">Đây là thuê phòng họp Zoom, không nâng cấp tài khoản Zoom của bạn.</p>
+  </div>
+  <div class="gm-phai">
+    <p class="sp-gia"><strong data-o="gia">{% for r in site.data.gia_mau.hang %}{% if r.tg == "1 ngày" %}{{ r.n100 }}₫{% endif %}{% endfor %}</strong> / <span data-o="tg">1 ngày</span></p>
+    <p class="sp-nho">Đã gồm VAT, có xuất hóa đơn</p>
+    <a class="btn btn-primary" href="https://app.onezoom.vn/create"><span>Thuê gói <span data-o="tg">1 ngày</span> ›</span></a>
+    <a class="gm-zalo" href="{{ site.data.cauhinh.zalo }}" rel="noopener">Cần tư vấn? Nhắn Zalo</a>
+  </div>
+</section>
+<script>
+document.querySelectorAll(".gm").forEach(function(h){
+var tg="1 ngày";
+function chon(n){var b=n.querySelector('[data-tg="'+tg+'"]')||n.querySelector('[data-tg="1 ngày"]')||n.querySelector("[data-tg]");if(!b)return;n.querySelectorAll("[data-tg]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});h.querySelector("[data-o=gia]").textContent=b.dataset.gia;h.querySelectorAll("[data-o=tg]").forEach(function(x){x.textContent=b.dataset.tg})}
+h.addEventListener("click",function(e){var s=e.target.closest("button[data-so]"),b=e.target.closest("button[data-gia]");
+if(s){h.querySelectorAll("button[data-so]").forEach(function(x){x.setAttribute("aria-pressed",x===s)});h.querySelectorAll("[data-nhom]").forEach(function(n){n.hidden=n.dataset.nhom!==s.dataset.so;if(!n.hidden)chon(n)})}
+if(b){tg=b.dataset.tg;chon(b.parentNode)}});
+});
+</script>
