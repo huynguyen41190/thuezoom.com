@@ -6,6 +6,7 @@ thu_tu: 3
 so_nguoi: 300
 ten_goi: "Thuê theo ngày"
 thoi_gian: "1 ngày"
+anh: /assets/sanpham/zoom-300-1-ngay.png
 description: "Thuê phòng Zoom 300 người trong 1 ngày cho đào tạo, hội thảo, sinh hoạt câu lạc bộ. Giá đã gồm VAT."
 ---
 
