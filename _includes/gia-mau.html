@@ -1,0 +1,16 @@
+{% assign i = 0 %}{% if so == 300 %}{% assign i = 1 %}{% elsif so == 500 %}{% assign i = 2 %}{% elsif so == 1000 %}{% assign i = 3 %}{% endif %}
+<section class="gm" id="gia">
+  <div class="gm-trai">
+    <h2>Chọn thời gian thuê, phòng {{ so }} người</h2>
+    <div class="gm-nut">{% for r in site.data.gia_mau.hang %}{% if r.g[i] != "" %}<button type="button" data-tg="{{ r.tg }}" data-gia="{{ r.g[i] }}₫" aria-pressed="{% if r.tg == "1 ngày" %}true{% else %}false{% endif %}">{{ r.tg }}</button>{% endif %}{% endfor %}</div>
+    <p class="sp-nho">Đây là thuê phòng họp Zoom, không nâng cấp tài khoản Zoom của bạn.</p>
+  </div>
+  <div class="gm-phai">
+    <p class="sp-gia"><strong data-o="gia">{% for r in site.data.gia_mau.hang %}{% if r.tg == "1 ngày" %}{{ r.g[i] }}₫{% endif %}{% endfor %}</strong> / <span data-o="tg">1 ngày</span></p>
+    <p class="sp-nho">Đã gồm VAT, có xuất hóa đơn</p>
+    <a class="btn btn-primary" href="https://app.onezoom.vn/create"><span>Thuê gói <span data-o="tg">1 ngày</span> ›</span></a>
+  </div>
+</section>
+<script>
+document.querySelectorAll(".gm").forEach(function(h){h.addEventListener("click",function(e){var b=e.target.closest("button[data-gia]");if(!b)return;h.querySelectorAll("button[data-gia]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});h.querySelector("[data-o=gia]").textContent=b.dataset.gia;h.querySelectorAll("[data-o=tg]").forEach(function(x){x.textContent=b.dataset.tg})})});
+</script>
