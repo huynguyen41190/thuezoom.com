@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="'Be Vietnam Pro',system-ui,Arial,sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B45309"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#g)"/>
+<circle cx="960" cy="338" r="170" fill="#fff" fill-opacity=".14"/>
+<g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="870" y="260" width="180" height="156" rx="12"/><path d="M905 300h110M905 340h110M905 380h60"/></g>
+<g fill="#fff"><text x="80" y="110" font-size="32" font-weight="700" opacity=".85">ThueZoom.com</text>
+<text x="80" y="330" font-size="72" font-weight="800">Trang Bài viết</text>
+<text x="80" y="420" font-size="72" font-weight="800">có gì mới</text></g>
+<rect x="80" y="470" width="120" height="10" rx="5" fill="#FFD166"/>
+</svg>
