@@ -4,10 +4,12 @@ title: "Chính sách bảo mật - ThueZoom"
 description: "Cách ThueZoom.com sử dụng thông tin khi bạn liên hệ tư vấn và hỗ trợ."
 permalink: /chinh-sach-bao-mat/
 ---
+{% assign c = site.data.cauhinh %}{% assign do_luong = c.gtm | append: c.ga4 | append: c.ads | append: c.pixel | append: c.clarity | strip %}
 <div class="wrap page"><article class="card">
   <h1>Chính sách bảo mật</h1>
   <p>thuezoom.com không yêu cầu tài khoản. Việc đặt phòng và thanh toán diễn ra trên app.onezoom.vn.</p>
   <p>Khi bạn gọi, nhắn Zalo hoặc gửi email, thông tin bạn cung cấp chỉ dùng để tư vấn và hỗ trợ.</p>
   <p>Chúng tôi không bán thông tin cho bên khác.</p>
-  <p>Yêu cầu xem, sửa hoặc xóa thông tin: gửi về <a href="mailto:giangdo@congnghexanh.edu.vn">giangdo@congnghexanh.edu.vn</a>.</p>
+  {% if do_luong != "" %}<p>Website dùng cookie và công cụ đo lường của bên thứ ba (như Google, Meta, Microsoft) để thống kê truy cập, lượt bấm và phục vụ quảng cáo. Bạn có thể chặn hoặc xóa cookie trong trình duyệt.</p>{% endif %}
+  <p>Yêu cầu xem, sửa hoặc xóa thông tin: gửi về <a href="mailto:{{ c.email }}">{{ c.email }}</a>.</p>
 </article></div>
