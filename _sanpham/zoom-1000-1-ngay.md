@@ -6,6 +6,7 @@ thu_tu: 5
 so_nguoi: 1000
 ten_goi: "Thuê theo ngày"
 thoi_gian: "1 ngày"
+anh: /assets/sanpham/zoom-1000-1-ngay.png
 description: "Thuê phòng Zoom 1000 người trong 1 ngày cho đại hội cổ đông, hội nghị toàn hệ thống và sự kiện lớn."
 ---
 
