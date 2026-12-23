@@ -1,8 +1,11 @@
 ---
-title: "Thanh toán và hoàn tiền"
-description: "Cách thanh toán, xuất hóa đơn VAT, bảo hành và hoàn tiền khi thuê phòng Zoom tại ThueZoom.com."
+title: Thanh toán và hoàn tiền
 permalink: /mau-trang/thanh-toan-hoan-tien/
+published: true
 noindex: true
+description: >-
+  Cách thanh toán, xuất hóa đơn VAT, bảo hành và hoàn tiền khi thuê phòng Zoom
+  tại ThueZoom.com. Hỗ trợ 24/7.
 ---
 ## Thanh toán
 
