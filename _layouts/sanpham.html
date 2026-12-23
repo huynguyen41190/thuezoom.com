@@ -1,10 +1,65 @@
 ---
 layout: default
 ---
-<div class="wrap page"><article class="card">
-  <h1>{{ page.title }}</h1>
-  <p><b>{{ page.gia }}</b></p>
-  {% if page.anh %}<img src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
-  {% include noidung.html %}
-  <a class="btn btn-primary" data-cta="product" href="https://app.onezoom.vn/create">Thuê ngay</a>
-</article></div>
+<div class="wrap page sp">
+  <nav class="bl-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/san-pham/">Gói thuê</a> › {{ page.so_nguoi }} người, {{ page.thoi_gian }}</nav>
+  <div class="sp-dau">
+    <header class="sp-ten">
+      <h1>{{ page.title }}</h1>
+      <p>Không cần tài khoản Zoom. Thanh toán xong, thường có link họp trong khoảng 1 phút.</p>
+    </header>
+    <aside class="card sp-mua">
+      <p class="sp-gia"><strong>{{ page.gia }}</strong> <span>/ {{ page.thoi_gian }}</span></p>
+      <p class="sp-nho">Đã gồm VAT, có xuất hóa đơn</p>
+      <a class="btn btn-primary" data-cta="product" href="https://app.onezoom.vn/create">Thuê gói này</a>
+      <a class="sp-hoi" data-cta="product-zalo" href="{{ site.data.cauhinh.zalo }}" rel="noopener">Cần tư vấn? Nhắn Zalo</a>
+      <dl>
+        <div><dt>Sức chứa</dt><dd>{{ page.so_nguoi }} người</dd></div>
+        <div><dt>Thời gian dùng</dt><dd>{{ page.thoi_gian }}</dd></div>
+        <div><dt>Thanh toán</dt><dd>Mã QR ngân hàng</dd></div>
+        <div><dt>Hỗ trợ</dt><dd>24/7 qua Zalo</dd></div>
+      </dl>
+    </aside>
+    {% if page.anh and page.anh != "" %}<img class="sp-anh" src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
+  </div>
+
+  <section class="sp-khoi">
+    <h2>Gói này phù hợp khi nào</h2>
+    <div class="card bl-body sp-mota">{% include noidung.html %}</div>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>Tính năng có sẵn</h2>
+    <ul class="sp-tn">
+      <li><b>Họp quá 40 phút</b><span>Dùng trọn thời gian của gói.</span></li>
+      <li><b>Ghi hình</b><span>Lưu lại buổi học, buổi họp.</span></li>
+      <li><b>Chia phòng nhỏ</b><span>Chia nhóm thảo luận trong buổi.</span></li>
+    </ul>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>3 bước là có phòng</h2>
+    <ol class="sp-tn sp-buoc">
+      <li><b>Chọn gói</b><span>Bấm “Thuê gói này”.</span></li>
+      <li><b>Thanh toán</b><span>Nạp số dư bằng mã QR rồi thanh toán.</span></li>
+      <li><b>Vào họp</b><span>Nhận link, ID và mật khẩu.</span></li>
+    </ol>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>So sánh các gói</h2>
+    <div class="sp-goi">{% assign ds = site.sanpham | sort: "thu_tu" %}{% for g in ds %}
+      <a href="{{ g.url }}"{% if g.url == page.url %} aria-current="page"{% endif %}><b>{{ g.so_nguoi }} người</b><span>{{ g.thoi_gian }}</span><strong>{{ g.gia }}</strong></a>{% endfor %}
+    </div>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>Câu hỏi thường gặp</h2>
+    <div class="faq">
+      <details><summary>Có cần tài khoản Zoom không?</summary><p>Không cần. Bạn nhận link phòng họp, ID và mật khẩu để dùng ngay.</p></details>
+      <details><summary>Đông người hơn dự kiến thì sao?</summary><p>Bạn có thể nâng lên gói lớn hơn.</p></details>
+      <details><summary>Phòng bị lỗi có được hoàn tiền không?</summary><p>Nếu lỗi không khắc phục được, bạn được hoàn tiền phần thời gian chưa dùng. <a href="/thanh-toan-hoan-tien/">Xem chính sách</a>.</p></details>
+      <details><summary>Lấy hóa đơn VAT thế nào?</summary><p>Chọn lấy hóa đơn VAT khi tạo phòng.</p></details>
+    </div>
+  </section>
+</div>
