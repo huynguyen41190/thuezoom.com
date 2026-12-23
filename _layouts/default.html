@@ -29,8 +29,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/assets/style.css?v={{ site.time | date: '%s' }}">
+{% include tracking.html %}
+{% include schema.html %}
 </head>
 <body>
+{% assign gtm_id = site.data.cauhinh.gtm | default: "" | strip %}{% if gtm_id != "" %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ gtm_id | url_encode }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
 <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
 
 <header class="site-header">
@@ -79,12 +82,16 @@
       }
     }catch(e){}
     a.addEventListener('click', function(){
-      window.dataLayer.push({
-        event: /zalo/.test(place) ? 'click_zalo' : 'click_thue_ngay',
-        cta_position: place
-      });
+      send(/zalo/.test(place) ? 'click_zalo' : 'click_thue_ngay', place);
     });
   });
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+    a.addEventListener('click', function(){ send('click_goi', location.pathname); });
+  });
+  function send(name, place){
+    window.dataLayer.push({ event: name, cta_position: place });
+    if (window.gtag) window.gtag('event', name, { cta_position: place });
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
