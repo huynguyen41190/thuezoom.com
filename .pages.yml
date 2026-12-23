@@ -65,12 +65,12 @@ content:
     type: file
     path: _data/cauhinh.yml
     fields:
-      - { name: cong_ty, label: Tên công ty, description: "Thông tin công ty: hiện ở trang chủ, Liên hệ và chính sách", type: string }
-      - { name: mst, label: Mã số thuế, type: string }
-      - { name: dia_chi, label: Địa chỉ, type: string }
-      - { name: hotline, label: Hotline, description: "Liên hệ: chỉ nhập số, viết liền", type: string }
-      - { name: email, label: Email, type: string }
-      - { name: zalo, label: Link Zalo, description: "Dạng https://zalo.me/...", type: string }
+      - { name: cong_ty, label: Tên công ty, description: "Viết bài gõ: %congty%", type: string }
+      - { name: mst, label: Mã số thuế, description: "Viết bài gõ: %mst%", type: string }
+      - { name: dia_chi, label: Địa chỉ, description: "Viết bài gõ: %diachi%", type: string }
+      - { name: hotline, label: Hotline, description: "Nhập số viết liền. Viết bài gõ: %hotline%", type: string }
+      - { name: email, label: Email, description: "Viết bài gõ: %email%", type: string }
+      - { name: zalo, label: Link Zalo, description: "Dạng https://zalo.me/... Viết bài gõ: %zalo%", type: string }
       - { name: gtm, label: "Google Tag Manager (GTM-...)", description: "Đo lường: GA4, Google Ads, Meta Pixel, Clarity đều gắn trong Tag Manager", type: string }
       - { name: gsc, label: Mã xác minh Search Console, description: "Dự phòng, không bắt buộc. Chỉ dán phần content của thẻ meta", type: string }
   - name: uytin
