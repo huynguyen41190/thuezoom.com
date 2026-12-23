@@ -2,13 +2,13 @@
 layout: default
 title: Bài viết - ThueZoom
 description: "Hướng dẫn và kinh nghiệm thuê phòng Zoom theo giờ, theo ngày từ ThueZoom.com."
-permalink: /blog/
+permalink: /blog
 ---
 <div class="wrap page">
   <header class="bl-head">
     <h1>Bài viết</h1>
     <p>Hướng dẫn, kinh nghiệm và tin tức về thuê phòng Zoom.</p>
-    <nav class="bl-chips" aria-label="Chuyên mục"><a href="/blog/" aria-current="page">Tất cả</a>{% assign cms = site.chuyenmuc | sort: "title" %}{% for c in cms %}<a href="{{ c.url }}">{{ c.title }}</a>{% endfor %}</nav>
+    <nav class="bl-chips" aria-label="Chuyên mục"><a href="/blog" aria-current="page">Tất cả</a>{% assign cms = site.chuyenmuc | sort: "title" %}{% for c in cms %}<a href="{{ c.url }}">{{ c.title }}</a>{% endfor %}</nav>
   </header>
   {% assign dau = site.posts | first %}
   {% if dau %}{% include the-bai.html b=dau noi=true %}{% endif %}
