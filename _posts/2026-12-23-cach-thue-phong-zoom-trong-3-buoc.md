@@ -1,6 +1,7 @@
 ---
-published: true
 title: Cách thuê phòng Zoom trong 3 bước
+published: true
+noindex: true
 date: 2026-12-23
 chuyenmuc: huong-dan.md
 description: >-
