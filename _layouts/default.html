@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="https://thuezoom.com{{ page.url }}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1E7FE6">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="ThueZoom.com">
+<meta property="og:url" content="https://thuezoom.com{{ page.url }}">
+<meta property="og:title" content="{{ page.og_title | default: page.title | escape }}">
+<meta property="og:description" content="{{ page.og_description | default: page.description | escape }}">
+<meta property="og:image" content="https://thuezoom.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="/" class="brand"><img src="/assets/logo-68.png" width="34" height="34" alt="">ThueZoom.com</a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      {% for m in site.data.menu.muc %}
+      <a href="{{ m.link }}"{% if m.link contains "zalo" %} data-cta="header-zalo" rel="noopener"{% endif %}>{{ m.ten }}</a>
+      {% endfor %}
+      <a href="https://app.onezoom.vn/create" class="btn btn-primary btn-small" data-cta="header">Thuê ngay</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> ThueZoom.com – Dịch vụ cho thuê phòng họp Zoom theo giờ, theo ngày.</span>
+    <span>ThueZoom.com là dịch vụ độc lập, không phải Zoom Communications, Inc.</span>
+  </div>
+</footer>
+
+<div class="action-bar">
+  <a href="https://zalo.me/onezoom" class="btn btn-ghost" data-cta="bar-zalo" rel="noopener">Chat Zalo</a>
+  <a href="https://app.onezoom.vn/create" class="btn btn-primary" data-cta="bar">Thuê ngay</a>
+</div>
+
+<script>
+(function(){
+  // Tag every outbound CTA so GA4 / the booking app can tell which button converted.
+  window.dataLayer = window.dataLayer || [];
+  document.querySelectorAll('a[data-cta]').forEach(function(a){
+    var place = a.getAttribute('data-cta');
+    try{
+      var url = new URL(a.href);
+      if (url.hostname === 'app.onezoom.vn') {
+        url.searchParams.set('utm_source','thuezoom.com');
+        url.searchParams.set('utm_medium','referral');
+        url.searchParams.set('utm_campaign','landing');
+        url.searchParams.set('utm_content', place);
+        a.href = url.toString();
+      }
+    }catch(e){}
+    a.addEventListener('click', function(){
+      window.dataLayer.push({
+        event: /zalo/.test(place) ? 'click_zalo' : 'click_thue_ngay',
+        cta_position: place
+      });
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // One orchestrated moment: the sample room "arrives" after payment.
+  var ticket = document.getElementById('ticket');
+  var status = document.getElementById('status');
+  var text = document.getElementById('status-text');
+  if (!ticket) return;
+  function ready(){
+    ticket.classList.add('is-ready');
+    status.classList.add('is-ready');
+    text.textContent = 'Đã tạo phòng – sẵn sàng họp';
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { ready(); return; }
+  setTimeout(function(){ text.textContent = 'Đã nhận thanh toán, đang tạo phòng…'; }, 1100);
+  setTimeout(ready, 2300);
+})();
+</script>
+</body>
+</html>
