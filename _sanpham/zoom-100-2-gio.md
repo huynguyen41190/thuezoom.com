@@ -6,6 +6,7 @@ thu_tu: 1
 so_nguoi: 100
 ten_goi: "Thuê theo giờ"
 thoi_gian: "2 giờ"
+anh: /assets/sanpham/zoom-100-2-gio.png
 description: "Thuê phòng Zoom 100 người trong 2 giờ, hợp buổi học và họp ngắn. Không cần tài khoản Zoom, giá đã gồm VAT."
 ---
 
