@@ -41,10 +41,13 @@
   <div class="wrap nav">
     <a href="/" class="brand"><img src="/assets/logo-68.png" width="34" height="34" alt="">ThueZoom.com</a>
     <nav class="nav-links" aria-label="Điều hướng chính">
+      <div class="menu-muc" id="menu-muc">
       {% for m in site.data.menu.muc %}
       <a href="{{ m.link }}"{% if m.link contains "zalo" %} data-cta="header-zalo" rel="noopener"{% endif %}>{{ m.ten }}</a>
       {% endfor %}
+      </div>
       <a href="https://app.onezoom.vn/create" class="btn btn-primary btn-small" data-cta="header">Thuê ngay</a>
+      <button type="button" class="menu-nut" aria-label="Mở menu" aria-expanded="false" aria-controls="menu-muc">☰</button>
     </nav>
   </div>
 </header>
@@ -93,6 +96,11 @@
     window.dataLayer.push({ event: name, cta_position: place });
     if (window.gtag) window.gtag('event', name, { cta_position: place });
   }
+
+  var dau = document.querySelector('.site-header'), nut = dau.querySelector('.menu-nut');
+  function moMenu(mo){ dau.classList.toggle('mo', mo); nut.setAttribute('aria-expanded', mo); }
+  nut.addEventListener('click', function(){ moMenu(!dau.classList.contains('mo')); });
+  dau.querySelector('.menu-muc').addEventListener('click', function(){ moMenu(false); });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
