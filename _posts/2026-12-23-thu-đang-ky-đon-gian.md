@@ -1,4 +1,5 @@
 ---
+slug: thu-dang-ky-don-gian
 title: Thử đăng ký đơn giản
 published: false
 noindex: true
