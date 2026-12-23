@@ -1,0 +1,17 @@
+title: ThueZoom
+timezone: Asia/Ho_Chi_Minh
+permalink: /blog/:title/
+collections:
+  sanpham:
+    output: true
+    permalink: /san-pham/:name/
+  chuyenmuc:
+    output: true
+    permalink: /chuyen-muc/:name/
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: sanpham }
+    values: { layout: sanpham }
+  - scope: { path: "", type: chuyenmuc }
+    values: { layout: chuyenmuc }
