@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="wrap page"><div class="card">
+<div class="wrap page with-side"><div class="card">
   <h1>{{ page.title }}</h1>
   {{ content }}
   {% assign ten_file = page.path | split: "/" | last %}
@@ -10,4 +10,6 @@ layout: default
     <li><a href="{{ b.url }}">{{ b.title }}</a></li>
   {% endif %}{% endfor %}
   </ul>
-</div></div>
+</div>
+{% include sidebar.html %}
+</div>
