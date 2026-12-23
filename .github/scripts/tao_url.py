@@ -1,4 +1,4 @@
-# Tự điền ô URL (slug) cho bài viết và sản phẩm. Không đổi URL đã có.
+# Tự điền ô URL (slug) cho bài viết, sản phẩm, chuyên mục. Không đổi URL đã có.
 import glob, os, re, subprocess, sys, unicodedata
 
 SLUG = re.compile(r'^slug:(.*)\n((?:[ \t]+.*\n)*)', re.M)
@@ -48,5 +48,5 @@ def run(folder, before):
         print(path, '->', new)
 
 before = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else 'HEAD'
-for f in ('_posts', '_sanpham'):
+for f in ('_posts', '_sanpham', '_chuyenmuc'):
     run(f, before)
