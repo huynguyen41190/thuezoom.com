@@ -1,12 +1,15 @@
 ---
 layout: default
 ---
-<div class="wrap page with-side"><article class="card">
+<div class="wrap page with-side"><article class="card bl-post">
+  {% assign cm = nil %}{% for c in site.chuyenmuc %}{% assign f = c.path | split: "/" | last %}{% if f == page.chuyenmuc %}{% assign cm = c %}{% endif %}{% endfor %}
+  <nav class="bl-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/blog/">Bài viết</a>{% if cm %} › <a href="{{ cm.url }}">{{ cm.title }}</a>{% endif %}</nav>
   <h1>{{ page.title }}</h1>
-  <small>{{ page.date | date: "%d/%m/%Y" }} · Đăng bởi {% if page.tac_gia and page.tac_gia != "Đội ngũ ThueZoom.com" %}{{ page.tac_gia | escape }}{% else %}<a href="/tac-gia/">Đội ngũ ThueZoom.com</a>{% endif %}</small>
-  {% include noidung.html %}
+  {% assign phut = content | strip_html | number_of_words | divided_by: 250 | plus: 1 %}
+  <div class="bl-meta">{{ page.date | date: "%d/%m/%Y" }} · Đăng bởi {% if page.tac_gia and page.tac_gia != "Đội ngũ ThueZoom.com" %}{{ page.tac_gia | escape }}{% else %}<a href="/tac-gia/">Đội ngũ ThueZoom.com</a>{% endif %} · {{ phut }} phút đọc</div>
+  {% if page.anh and page.anh != "" %}<img class="bl-cover" src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
+  <div class="bl-body">{% include noidung.html %}</div>
 </article>
-<style>.toc{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}.toc b{display:block;margin-bottom:6px}.toc ul{margin:0;padding-left:18px}.toc li.cap3{margin-left:16px}</style>
 <script id="toc-js">
 (function(){
   var bai = document.querySelector('.with-side article');
@@ -27,8 +30,7 @@ layout: default
     li.appendChild(a);
     nav.lastChild.appendChild(li);
   });
-  var moc = bai.querySelector('h1 + small') || bai.querySelector('h1');
-  moc.insertAdjacentElement('afterend', nav);
+  bai.querySelector('.bl-body').insertAdjacentElement('beforebegin', nav);
 })();
 </script>
 {% include sidebar.html %}
