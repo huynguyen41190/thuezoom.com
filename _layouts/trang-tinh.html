@@ -5,4 +5,4 @@ layout: default
   <h1>{{ page.title | escape }}</h1>
   {% include noidung.html %}
 </article></div>
-<script>document.querySelectorAll('.trang-tinh a[href*="zalo.me"]').forEach(function(a){a.setAttribute("data-cta","trang-zalo");a.rel="noopener"});</script>
+<script>document.querySelectorAll('.trang-tinh a[href*="zalo.me"]').forEach(function(a){a.setAttribute("data-cta","{% if page.url == '/lien-he/' %}contact-zalo{% elsif page.url == '/thanh-toan-hoan-tien/' %}refund-zalo{% else %}trang-zalo{% endif %}");a.rel="noopener"});</script>
