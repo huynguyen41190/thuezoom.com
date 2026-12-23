@@ -9,11 +9,11 @@ sitemap: false
 <link rel="stylesheet" href="/assets/san-pham-mau.css?v={{ site.time | date: '%s' }}">
 <div class="wrap page sp">
   <header class="sp-ten sp-gon">
-    <h1>Thuê Zoom 100 người.</h1>
+    <h1>Thuê Zoom 100 đến 1000 người.</h1>
     <p>Không cần tài khoản Zoom. Thuê từ {{ site.data.gia_mau.hang[0].tg }}, giá từ {{ site.data.gia_mau.hang[0].n100 }}₫.</p>
   </header>
-  {% assign so = 100 %}{% include gia-mau.html %}
-  <p class="gm-hon">Cần đông hơn?<a href="/mau-goi/300-nguoi/">300 người ›</a><a href="/mau-goi/500-nguoi/">500 người ›</a><a href="/mau-goi/1000-nguoi/">1000 người ›</a></p>
+  {% include gia-gop.html %}
+  <p class="gm-hon">Xem chi tiết phòng:<a href="/mau-goi/300-nguoi/">300 người ›</a><a href="/mau-goi/500-nguoi/">500 người ›</a><a href="/mau-goi/1000-nguoi/">1000 người ›</a></p>
 
   <section class="sp-khoi">
     <h2>Tính năng có sẵn</h2>
