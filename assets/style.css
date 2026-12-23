@@ -313,10 +313,13 @@ input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radiu
 @media (max-width:720px){.bl-noi{grid-template-columns:minmax(0,1fr)}.bl-noi .bl-card-in{padding:18px}.bl-noi h2{font-size:21px}}
 
 /* Cột bên: chuyên mục, bài liên quan, mục lục */
-.with-side>.side{align-self:stretch}
+.with-side>.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.side>*{flex-shrink:0}
+@media (max-width:900px){.with-side>.side{position:static;max-height:none;overflow:visible}}
+.side .bv-trong{width:72px;height:41px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#1E5FC0,#4A90E8)}
 .side .cm-so li a{display:flex;justify-content:space-between;gap:10px}
 .side .bv-nho li a{display:flex;gap:10px;align-items:center}
 .side .bv-nho img{width:72px;height:41px;object-fit:cover;border-radius:6px;flex:none}
 .side .bv-nho span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4}
-.side-toc{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.side-toc{order:0}
 .side-toc .toc{margin:0;padding:0;border:0;background:none}
