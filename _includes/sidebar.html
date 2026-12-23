@@ -1,0 +1,16 @@
+<aside class="side">
+  <div class="card">
+    <h2>Chuyên mục</h2>
+    {% assign cms = site.chuyenmuc | sort: "title" %}
+    {% for c in cms %}{% assign ten_file = c.path | split: "/" | last %}{% assign ds_bai = site.posts | where: "chuyenmuc", ten_file %}
+      <h3><a href="{{ c.url }}">{{ c.title }}</a> <small>({{ ds_bai.size }})</small></h3>
+      <ul>{% for p in ds_bai limit: 3 %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h2>Bài mới nhất</h2>
+    {% assign n = 0 %}
+    <ul>{% for p in site.posts %}{% if p.url != page.url and n < 5 %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% assign n = n | plus: 1 %}{% endif %}{% endfor %}</ul>
+    {% if n == 0 %}<p>Chưa có bài khác.</p>{% endif %}
+  </div>
+</aside>
