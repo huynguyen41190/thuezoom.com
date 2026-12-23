@@ -25,4 +25,4 @@
 .sp-mota ul{columns:2;column-gap:40px}
 .sp-mota li{margin:0 0 6px;break-inside:avoid}
 @media (max-width:860px){.sp-anh{height:auto}.sp-mota ul{columns:1}}
-@media (min-width:861px) and (max-width:1079px){.sp-anh{height:auto;align-self:center}}
+@media (min-width:861px) and (max-width:1079px){.sp-anh{height:auto;align-self:start}}
