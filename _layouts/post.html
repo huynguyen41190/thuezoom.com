@@ -37,7 +37,7 @@ layout: default
   hop.className = 'card side-toc';
   var rong = window.matchMedia('(min-width: 901px)');
   function dat() {
-    if (rong.matches && cot) { hop.appendChild(nav); cot.appendChild(hop); }
+    if (rong.matches && cot) { hop.appendChild(nav); cot.insertBefore(hop, cot.firstChild); }
     else { than.insertAdjacentElement('beforebegin', nav); hop.remove(); }
   }
   dat();
