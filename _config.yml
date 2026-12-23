@@ -1,13 +1,13 @@
 title: ThueZoom
 timezone: Asia/Ho_Chi_Minh
-permalink: /blog/:slug/
+permalink: /blog/:slug
 collections:
   sanpham:
     output: true
-    permalink: /san-pham/:slug/
+    permalink: /san-pham/:slug
   chuyenmuc:
     output: true
-    permalink: /chuyen-muc/:name/
+    permalink: /chuyen-muc/:name
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
