@@ -17,4 +17,4 @@ Bước 2: Thanh toán trên trang đặt phòng.
 
 Bước 3: Nhận link họp, ID và mật khẩu.
 
-{{ [site.data](http://site.data).cauhinh.mst }}
+Cần hỗ trợ, gọi {{ [site.data](http://site.data).cauhinh.hotline }}.
