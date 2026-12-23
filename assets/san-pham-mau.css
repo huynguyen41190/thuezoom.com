@@ -50,3 +50,13 @@ body:has(.sp){background:#fff}
 .sp-moc a[aria-current]{background:var(--brand);border-color:var(--brand);color:#fff}
 .sp-moc+.sp-ten{margin-top:32px}
 #gia{display:grid;gap:16px;scroll-margin-top:90px}
+
+.gm{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;scroll-margin-top:90px;background:#fff}
+.gm-trai{padding:28px 30px}.gm-trai h2{font-size:20px;margin:0 0 16px}
+.gm-nut{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.gm-nut button{font:inherit;font-size:15px;font-weight:600;padding:12px 4px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.gm-nut button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff}
+.gm-phai{background:color-mix(in srgb,var(--brand) 5%,#fff);border-left:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.gm-phai p{margin:0}.gm-phai .btn{justify-content:center;text-align:center;margin-top:8px}
+.gm-hon{text-align:center;margin:18px 0 0;color:var(--ink-soft)}.gm-hon a{font-weight:600;margin-left:10px;white-space:nowrap}
+@media (max-width:760px){.gm{grid-template-columns:minmax(0,1fr)}.gm-trai{padding:20px}.gm-nut{grid-template-columns:repeat(3,minmax(0,1fr))}.gm-phai{border-left:0;border-top:1px solid var(--line);padding:20px}}
