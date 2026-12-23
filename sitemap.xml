@@ -6,6 +6,7 @@ layout: null
   <url><loc>https://thuezoom.com/</loc></url>
   <url><loc>https://thuezoom.com/blog/</loc></url>
   <url><loc>https://thuezoom.com/san-pham/</loc></url>
+  <url><loc>https://thuezoom.com/tac-gia/</loc></url>
   {% for p in site.posts %}{% unless p.noindex %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endunless %}{% endfor %}
   {% for p in site.sanpham %}{% unless p.noindex %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endunless %}{% endfor %}
   {% for p in site.chuyenmuc %}<url><loc>https://thuezoom.com{{ p.url }}</loc></url>{% endfor %}
