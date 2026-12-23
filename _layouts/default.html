@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="logo">
+      <img src="/assets/logo.png" alt="Thuê Zoom giá rẻ ThueZoom">
+      ThueZoom.com
+    </a>
+    <nav class="nav-menu" id="menu">
+      {% for m in site.data.menu.muc %}
+      <a href="{{ m.link }}">{{ m.ten }}</a>
+      {% endfor %}
+      <a href="https://app.onezoom.vn/create" class="cta">Thuê ngay</a>
+    </nav>
+    <div class="menu-toggle" id="toggle">☰</div>
+  </div>
+</header>
+
+{{ content }}
+
+<footer>© ThueZoom.com</footer>
+
+<div class="floating">
+  <a href="https://zalo.me/onezoom">Chat Zalo</a>
+  <a href="https://app.onezoom.vn/create">Thuê ngay</a>
+</div>
+
+<script>
+const toggle = document.getElementById("toggle");
+const menu = document.getElementById("menu");
+toggle.addEventListener("click", function(e){ e.stopPropagation(); menu.classList.toggle("show"); });
+document.addEventListener("click", function(){ menu.classList.remove("show"); });
+</script>
+</body>
+</html>
