@@ -4,13 +4,13 @@ title: Bài viết - ThueZoom
 description: "Hướng dẫn và kinh nghiệm thuê phòng Zoom theo giờ, theo ngày từ ThueZoom.com."
 permalink: /blog/
 ---
-<div class="wrap page with-side"><div class="card">
-  <h1>Bài viết</h1>
-  {% assign cms = site.chuyenmuc | sort: "title" %}
-  <p>{% for c in cms %}<a href="{{ c.url }}">{{ c.title }}</a> &nbsp; {% endfor %}</p>
-  <ul>
-  {% for b in site.posts %}<li><a href="{{ b.url }}">{{ b.title }}</a></li>{% endfor %}
-  </ul>
+<div class="wrap page with-side"><div class="bl-main">
+  <header class="bl-head">
+    <h1>Bài viết</h1>
+    <p>Hướng dẫn và kinh nghiệm thuê phòng Zoom theo giờ, theo ngày.</p>
+    <nav class="bl-chips" aria-label="Chuyên mục"><a href="/blog/" aria-current="page">Tất cả</a>{% assign cms = site.chuyenmuc | sort: "title" %}{% for c in cms %}<a href="{{ c.url }}">{{ c.title }}</a>{% endfor %}</nav>
+  </header>
+  <div class="bl-grid">{% for b in site.posts %}{% include the-bai.html b=b %}{% endfor %}</div>
 </div>
 {% include sidebar.html %}
 </div>
