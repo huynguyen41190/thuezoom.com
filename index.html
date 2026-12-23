@@ -49,6 +49,8 @@ og_description: "Phòng Zoom 100–1000 người, từ 12.000₫. Không cần t
          "acceptedAnswer": {"@type": "Answer", "text": "Được. Khi số người tham gia tăng, bạn có thể nâng lên gói lớn hơn ngay lập tức."}},
         {"@type": "Question", "name": "Nên thuê Zoom bao nhiêu người?",
          "acceptedAnswer": {"@type": "Answer", "text": "Chọn gói lớn hơn số người dự kiến một chút: lớp học, họp nhóm dùng Zoom 100; đào tạo, hội thảo dùng Zoom 300; webinar dùng Zoom 500; đại hội, hội nghị lớn dùng Zoom 1000."}},
+        {"@type": "Question", "name": "Gói thuê có họp quá 40 phút, ghi hình, chia phòng nhỏ được không?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Có. Tất cả các gói đều họp được quá 40 phút, ghi hình và chia phòng nhỏ."}},
         {"@type": "Question", "name": "Gói 1 ngày được tính thế nào?",
          "acceptedAnswer": {"@type": "Answer", "text": "Gói 1 ngày dùng trong 24 giờ, hệ thống tự tính từ lúc tạo phòng thành công."}},
         {"@type": "Question", "name": "Các gói có khác nhau về tính năng không?",
@@ -69,7 +71,7 @@ og_description: "Phòng Zoom 100–1000 người, từ 12.000₫. Không cần t
     <div>
       <h1>Thuê phòng Zoom theo giờ, theo ngày, có link sau 1 phút</h1>
       <p class="lead">Cho 100 đến 1000 người. Không cần tài khoản Zoom. Có hóa đơn VAT.</p>
-      <ul class="hm-chips"><li>Hỗ trợ 24/7 qua Zalo</li><li>Giá đã gồm VAT</li><li>Bạn làm chủ phòng</li></ul>
+      <ul class="hm-chips"><li>Hỗ trợ 24/7 qua Zalo</li><li>Giá đã gồm VAT</li><li>Bạn làm chủ phòng</li><li>Họp quá 40 phút</li><li>Ghi hình, chia phòng nhỏ</li></ul>
       <p class="price-from" style="margin:16px 0 0">Vận hành bởi {{ site.data.cauhinh.cong_ty }}</p>
     </div>
     {% assign chon = ds[2] | default: ds[0] %}
@@ -125,6 +127,7 @@ og_description: "Phòng Zoom 100–1000 người, từ 12.000₫. Không cần t
       <details><summary>Thuê Zoom có xuất hóa đơn VAT không?</summary><p>Có. Giá niêm yết đã gồm VAT và có xuất hóa đơn đầy đủ cho doanh nghiệp.</p></details>
       <details><summary>Có nâng cấp gói giữa chừng được không?</summary><p>Được. Khi số người tham gia tăng, bạn có thể nâng lên gói lớn hơn ngay lập tức.</p></details>
       <details><summary>Nên thuê Zoom bao nhiêu người?</summary><p>Chọn gói lớn hơn số người dự kiến một chút: lớp học, họp nhóm dùng Zoom 100; đào tạo, hội thảo dùng Zoom 300; webinar dùng Zoom 500; đại hội, hội nghị lớn dùng Zoom 1000.</p></details>
+      <details><summary>Gói thuê có họp quá 40 phút, ghi hình, chia phòng nhỏ được không?</summary><p>Có. Tất cả các gói đều họp được quá 40 phút, ghi hình và chia phòng nhỏ.</p></details>
       <details><summary>Gói 1 ngày được tính thế nào?</summary><p>Gói 1 ngày dùng trong 24 giờ, hệ thống tự tính từ lúc tạo phòng thành công.</p></details>
       <details><summary>Các gói có khác nhau về tính năng không?</summary><p>Không. Các gói có tính năng như nhau, chỉ khác thời gian dùng và số người tham gia.</p></details>
       <details><summary>Thanh toán bằng cách nào?</summary><p>Bạn nạp tiền vào số dư trên trang đặt phòng bằng cách quét mã QR ngân hàng, rồi thanh toán gói thuê từ số dư.</p></details>
