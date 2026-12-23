@@ -60,3 +60,18 @@ body:has(.sp){background:#fff}
 .gm-phai p{margin:0}.gm-phai .btn{justify-content:center;text-align:center;margin-top:8px}
 .gm-hon{text-align:center;margin:18px 0 0;color:var(--ink-soft)}.gm-hon a{font-weight:600;margin-left:10px;white-space:nowrap}
 @media (max-width:760px){.gm{grid-template-columns:minmax(0,1fr)}.gm-trai{padding:20px}.gm-nut{grid-template-columns:repeat(3,minmax(0,1fr))}.gm-phai{border-left:0;border-top:1px solid var(--line);padding:20px}}
+.sp-gon{margin:28px auto 24px}
+.sp-ten.sp-gon p{font-size:18px;margin:6px 0 0}
+.gm .sp-moc{justify-content:flex-start;margin:0 0 18px}
+.gm .sp-moc a{border-radius:6px}
+.gm-zalo{text-align:center;font-size:15px;font-weight:600;text-decoration:none;margin-top:4px}
+@media (max-width:760px){
+.sp-gon{margin:18px auto 16px}
+.gm .sp-moc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gm .sp-moc a{padding:8px 0;text-align:center;font-size:13px}
+.gm-trai{padding:16px}
+.gm-trai h2{font-size:17px;margin-bottom:12px}
+.gm-nut{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gm-nut button{font-size:14px;padding:9px 2px}
+.gm-phai{padding:16px}
+}
