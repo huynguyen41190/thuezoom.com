@@ -1,0 +1,45 @@
+---
+layout: default
+title: "Xem thử trang chủ | ThueZoom.com"
+description: "Trang xem thử."
+permalink: /mau-trang-chu/
+noindex: true
+sitemap: false
+---
+<link rel="stylesheet" href="/assets/san-pham-mau.css?v={{ site.time | date: '%s' }}">
+<div class="wrap page sp">
+  <header class="sp-ten">
+    <h1>Thuê Zoom 100 người.</h1>
+    <p>Không cần tài khoản Zoom. Thuê từ 2 giờ, giá từ 12.000₫.</p>
+  </header>
+  {% assign so = 100 %}{% include gia-mau.html %}
+  <p class="gm-hon">Cần đông hơn?<a href="/mau-goi/300-nguoi/">300 người ›</a><a href="/mau-goi/500-nguoi/">500 người ›</a><a href="/mau-goi/1000-nguoi/">1000 người ›</a></p>
+
+  <section class="sp-khoi">
+    <h2>Tính năng có sẵn</h2>
+    <ul class="sp-tn">
+      <li><b>Họp quá 40 phút</b><span>Dùng trọn thời gian của gói.</span></li>
+      <li><b>Ghi hình</b><span>Lưu lại buổi học, buổi họp.</span></li>
+      <li><b>Chia phòng nhỏ</b><span>Chia nhóm thảo luận trong buổi.</span></li>
+    </ul>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>3 bước là có phòng</h2>
+    <ol class="sp-tn sp-buoc">
+      <li><b>Chọn thời gian</b><span>Bấm mốc bạn cần, xem giá ngay.</span></li>
+      <li><b>Thanh toán</b><span>Nạp số dư bằng mã QR rồi thanh toán.</span></li>
+      <li><b>Vào họp</b><span>Nhận link, ID và mật khẩu.</span></li>
+    </ol>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>Câu hỏi thường gặp</h2>
+    <div class="faq">
+      <details><summary>Có cần tài khoản Zoom không?</summary><p>Không cần. Bạn nhận link phòng họp, ID và mật khẩu để dùng ngay.</p></details>
+      <details><summary>Gói 1 ngày tính thế nào?</summary><p>24 giờ tính từ lúc tạo phòng thành công.</p></details>
+      <details><summary>Phòng bị lỗi có được hoàn tiền không?</summary><p>Nếu lỗi không khắc phục được, bạn được hoàn tiền phần thời gian chưa dùng.</p></details>
+      <details><summary>Lấy hóa đơn VAT thế nào?</summary><p>Chọn lấy hóa đơn VAT khi tạo phòng.</p></details>
+    </div>
+  </section>
+</div>
