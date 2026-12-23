@@ -4,9 +4,10 @@ title: "Liên hệ - ThueZoom"
 description: "Liên hệ ThueZoom.com: hotline, Zalo, email và địa chỉ đơn vị vận hành."
 permalink: /lien-he/
 ---
+{% assign c = site.data.cauhinh %}
 <div class="wrap page"><article class="card">
   <h1>Liên hệ</h1>
-  <p><b>Công ty Cổ phần Công nghệ Dòng Sông Xanh</b><br>Mã số thuế: 0316560791<br>Địa chỉ: 47/79 Nguyễn Hữu Tiến, Phường Tây Thạnh, TP. Hồ Chí Minh</p>
-  <p>Hotline: <a href="tel:0335002383">0335002383</a><br>Zalo: <a href="https://zalo.me/onezoom" data-cta="contact-zalo" rel="noopener">zalo.me/onezoom</a><br>Email: <a href="mailto:giangdo@congnghexanh.edu.vn">giangdo@congnghexanh.edu.vn</a></p>
+  <p><b>{{ c.cong_ty }}</b><br>Mã số thuế: {{ c.mst }}<br>Địa chỉ: {{ c.dia_chi }}</p>
+  <p>Hotline: <a href="tel:{{ c.hotline }}">{{ c.hotline }}</a><br>Zalo: <a href="{{ c.zalo }}" data-cta="contact-zalo" rel="noopener">{{ c.zalo | remove: "https://" }}</a><br>Email: <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
   <p>Hỗ trợ kỹ thuật 24/7.</p>
 </article></div>
