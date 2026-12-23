@@ -1,3 +1,6 @@
-chung_nhan: []
-danh_gia: []
-khach_hang: []
+chung_nhan:
+  - /assets/anh-bia-oa-1280x720.png
+danh_gia:
+  - /assets/green-river-doi-tac-zoom-anh-dai-dien.jpg
+khach_hang:
+  - /assets/onezoom-chuyen-muc-huong-dan-zoom.png
