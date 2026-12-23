@@ -1,16 +1,14 @@
 <aside class="side">
-  <div class="card">
+  <div class="card cm-so">
     <h2>Chuyên mục</h2>
     {% assign cms = site.chuyenmuc | sort: "title" %}
-    {% for c in cms %}{% assign ten_file = c.path | split: "/" | last %}{% assign ds_bai = site.posts | where: "chuyenmuc", ten_file %}
-      <h3><a href="{{ c.url }}">{{ c.title }}</a> <small>({{ ds_bai.size }})</small></h3>
-      <ul>{% for p in ds_bai limit: 3 %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
-    {% endfor %}
+    <ul>{% for c in cms %}{% assign ten_file = c.path | split: "/" | last %}{% assign ds_bai = site.posts | where: "chuyenmuc", ten_file %}<li><a href="{{ c.url }}"><span>{{ c.title }}</span><small>{{ ds_bai.size }}</small></a></li>{% endfor %}</ul>
   </div>
-  <div class="card">
-    <h2>Bài mới nhất</h2>
+  <div class="card bv-nho">
+    {% assign ds = site.posts %}{% assign ten_khoi = "Bài mới nhất" %}{% if page.chuyenmuc and page.chuyenmuc != "" %}{% assign ds = site.posts | where: "chuyenmuc", page.chuyenmuc %}{% assign ten_khoi = "Bài liên quan" %}{% endif %}
+    <h2>{{ ten_khoi }}</h2>
     {% assign n = 0 %}
-    <ul>{% for p in site.posts %}{% if p.url != page.url and n < 5 %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% assign n = n | plus: 1 %}{% endif %}{% endfor %}</ul>
+    <ul>{% for p in ds %}{% if p.url != page.url and n < 4 %}<li><a href="{{ p.url }}">{% if p.anh and p.anh != "" %}<img src="{{ p.anh }}" alt="" loading="lazy">{% endif %}<span>{{ p.title }}</span></a></li>{% assign n = n | plus: 1 %}{% endif %}{% endfor %}</ul>
     {% if n == 0 %}<p>Chưa có bài khác.</p>{% endif %}
   </div>
 </aside>
