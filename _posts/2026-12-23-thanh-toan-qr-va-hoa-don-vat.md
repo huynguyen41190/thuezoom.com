@@ -1,4 +1,5 @@
 ---
+slug: thanh-toan-qr-va-hoa-don-vat
 title: "Thanh toán bằng QR và lấy hóa đơn VAT khi thuê Zoom"
 published: true
 noindex: true

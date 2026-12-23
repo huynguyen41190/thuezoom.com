@@ -1,4 +1,5 @@
 ---
+slug: chinh-sach-bao-hanh-hoan-tien
 title: "Bảo hành và hoàn tiền khi thuê Zoom"
 published: true
 noindex: true

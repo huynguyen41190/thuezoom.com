@@ -1,4 +1,5 @@
 ---
+slug: chuan-bi-lop-hoc-online-tren-zoom
 title: "Chuẩn bị lớp học online trên Zoom"
 published: true
 noindex: true

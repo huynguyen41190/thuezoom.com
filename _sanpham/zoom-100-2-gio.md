@@ -1,4 +1,5 @@
 ---
+slug: zoom-100-2-gio
 published: true
 title: "Thuê Zoom 100 người 2 giờ"
 gia: "12.000₫"

@@ -1,4 +1,5 @@
 ---
+slug: zoom-300-1-ngay
 published: true
 title: "Thuê Zoom 300 người 1 ngày"
 gia: "139.000₫"

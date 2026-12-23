@@ -1,4 +1,5 @@
 ---
+slug: bang-gia-5-goi-thue-zoom
 title: "Bảng giá 5 gói thuê Zoom tại ThueZoom.com"
 published: true
 noindex: true

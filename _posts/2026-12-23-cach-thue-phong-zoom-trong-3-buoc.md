@@ -1,4 +1,5 @@
 ---
+slug: cach-thue-phong-zoom-trong-3-buoc
 title: Cách thuê phòng Zoom trong 3 bước
 published: true
 noindex: true

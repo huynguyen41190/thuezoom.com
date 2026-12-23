@@ -1,4 +1,5 @@
 ---
+slug: thue-zoom-2-gio-hay-1-ngay
 title: "Thuê Zoom 2 giờ hay 1 ngày?"
 published: true
 noindex: true

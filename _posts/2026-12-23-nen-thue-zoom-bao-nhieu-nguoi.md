@@ -1,4 +1,5 @@
 ---
+slug: nen-thue-zoom-bao-nhieu-nguoi
 title: "Nên thuê Zoom bao nhiêu người?"
 published: true
 noindex: true
