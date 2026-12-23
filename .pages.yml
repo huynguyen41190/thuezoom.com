@@ -18,6 +18,7 @@ content:
         label: Chuyên mục
         type: reference
         options: { collection: chuyenmuc, value: "{name}", label: "{title}", search: "title" }
+      - { name: anh, label: Ảnh đại diện, description: "Không bắt buộc. Ảnh ngang 1200 × 675 px, dưới 300 KB", type: image }
       - { name: description, label: Mô tả SEO, type: text }
       - { name: body, label: Nội dung, type: rich-text }
   - name: sanpham
