@@ -227,4 +227,14 @@ input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radiu
 .hm-dark{background:var(--ink);color:#fff}
 .hm-dark .steps p{color:#C8D3E3}
 .hm .faq{margin:0 auto}
+.hm-tin{margin-top:20px}
+.hm-tin>div{border:1px solid var(--line);border-radius:18px;padding:20px}
+.hm-tin h3{margin:0 0 6px;font-size:19px}
+.hm-tin p{margin:0;color:var(--ink-soft)}
+.hm-dv{margin-top:28px;background:#EEF5FD;border-radius:18px;padding:20px}
+.hm-dv p{margin:6px 0 0}
+.hm-anh{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+.hm-anh img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.hm-logo{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:center}
+.hm-logo img{height:64px;object-fit:contain;background:#fff;padding:8px}
 @media (max-width:900px){.hm-grid{grid-template-columns:minmax(0,1fr)}.hm-hero{padding:32px 0}}
