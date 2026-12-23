@@ -6,6 +6,7 @@ thu_tu: 2
 so_nguoi: 100
 ten_goi: "Thuê theo ngày"
 thoi_gian: "1 ngày"
+anh: /assets/sanpham/zoom-100-1-ngay.png
 description: "Thuê phòng Zoom 100 người theo ngày cho lớp học, họp phòng ban nhiều phiên. Không cần tài khoản Zoom."
 ---
 
