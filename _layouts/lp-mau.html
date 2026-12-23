@@ -3,14 +3,9 @@ layout: default
 ---
 <link rel="stylesheet" href="/assets/san-pham-mau.css?v={{ site.time | date: '%s' }}">
 <div class="wrap page sp">
-  <nav class="sp-moc" aria-label="Chọn số người">{% for m in page.cac_moc %}<a href="{{ m.url }}"{% if m.so == page.so %} aria-current="page"{% endif %}>{{ m.so }} người</a>{% endfor %}</nav>
-  <header class="sp-ten">
+  <header class="sp-ten sp-gon">
     <h1>Thuê Zoom {{ page.so }} người.</h1>
     <p>{{ page.mo }}</p>
-    <div class="sp-nut">
-      <a class="btn btn-primary" href="#gia">Xem giá ›</a>
-      <a class="btn sp-vien" href="{{ site.data.cauhinh.zalo }}" rel="noopener">Cần tư vấn? Nhắn Zalo</a>
-    </div>
   </header>
 
   {% assign so = page.so %}{% include gia-mau.html %}
