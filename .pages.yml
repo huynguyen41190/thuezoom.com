@@ -106,7 +106,7 @@ content:
           - { name: n500, label: Giá 500 người, type: string }
           - { name: n1000, label: Giá 1000 người, type: string }
   - name: trang
-    label: Trang (bản thử)
+    label: Trang
     type: collection
     path: trang
     filename: "{primary}.md"
