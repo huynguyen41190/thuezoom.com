@@ -1,0 +1,63 @@
+media:
+  input: assets
+  output: /assets
+content:
+  - name: baiviet
+    label: Bài viết
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view: { primary: title }
+    fields:
+      - { name: title, label: Tiêu đề, type: string, required: true }
+      - { name: date, label: Ngày đăng, type: date }
+      - name: chuyenmuc
+        label: Chuyên mục
+        type: reference
+        options: { collection: chuyenmuc, value: "{name}", label: "{title}", search: "title" }
+      - { name: description, label: Mô tả SEO, type: text }
+      - { name: body, label: Nội dung, type: rich-text }
+  - name: sanpham
+    label: Sản phẩm
+    type: collection
+    path: _sanpham
+    filename: "{primary}.md"
+    view: { primary: title }
+    fields:
+      - { name: title, label: Tên gói, type: string, required: true }
+      - { name: gia, label: Giá, type: string }
+      - { name: so_nguoi, label: Số người, type: number }
+      - { name: ten_goi, label: Tên trên bảng giá, type: string }
+      - { name: thoi_gian, label: Thời gian dùng, type: string }
+      - { name: thu_tu, label: Thứ tự, type: number }
+      - { name: anh, label: Ảnh, type: image }
+      - { name: description, label: Mô tả SEO, type: text }
+      - { name: body, label: Mô tả, type: rich-text }
+  - name: chuyenmuc
+    label: Chuyên mục
+    type: collection
+    path: _chuyenmuc
+    filename: "{primary}.md"
+    view: { primary: title }
+    fields:
+      - { name: title, label: Tên chuyên mục, type: string, required: true }
+      - { name: description, label: Mô tả SEO, type: text }
+      - { name: body, label: Giới thiệu, type: rich-text }
+  - name: menu
+    label: Menu
+    type: file
+    path: _data/menu.yml
+    fields:
+      - name: muc
+        label: Mục menu
+        type: object
+        list: true
+        fields:
+          - { name: ten, label: Tên, type: string }
+          - { name: link, label: Đường dẫn, type: string }
+  - name: lienhe
+    label: Form liên hệ
+    type: file
+    path: _data/lienhe.yml
+    fields:
+      - { name: link_form, label: "Link Apps Script (/exec)", type: string }
