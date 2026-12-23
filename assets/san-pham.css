@@ -1,0 +1,23 @@
+/* Trang gói thuê */
+.sp-dau{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"ten mua" "anh mua";column-gap:32px;align-items:start;margin-top:12px}
+.sp-ten{grid-area:ten}.sp-ten h1{font-size:clamp(28px,3.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
+.sp-ten p{margin:0 0 20px;color:var(--ink-soft);font-size:18px}
+.sp-anh{grid-area:anh;width:100%;height:auto;border-radius:18px}
+.sp-mua{grid-area:mua;display:flex;flex-direction:column;gap:10px;border-radius:20px;padding:24px;box-shadow:0 20px 50px -30px rgba(19,35,58,.35)}
+.sp-mua p{margin:0}.sp-gia strong{font-size:40px;line-height:1.1}.sp-gia span,.sp-nho{color:var(--ink-soft);font-size:15px}
+.sp-mua .btn{text-align:center;justify-content:center}
+.sp-hoi{text-align:center;font-size:15px;font-weight:600;text-decoration:none}
+.sp-mua dl{margin:8px 0 0;font-size:15px}
+.sp-mua dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.sp-mua dt{color:var(--ink-soft)}.sp-mua dd{margin:0;font-weight:600;text-align:right}
+.sp-khoi{margin-top:48px}.sp-khoi>h2{font-size:24px;margin:0 0 16px}
+.sp-mota{margin:0;padding:20px 24px}.sp-mota>:first-child{margin-top:0}.sp-mota>:last-child{margin-bottom:0}
+.sp-tn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sp-tn li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.sp-tn b{display:block;margin-bottom:4px}.sp-tn span{color:var(--ink-soft);font-size:15px}
+.sp-buoc{counter-reset:b}.sp-buoc li::before{counter-increment:b;content:counter(b);display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--brand);color:#fff;font-weight:700;margin-bottom:10px}
+.sp-goi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sp-goi a{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}
+.sp-goi a[aria-current]{border:2px solid var(--brand);padding:13px}
+.sp-goi span{color:var(--ink-soft);font-size:14px}.sp-goi strong{font-size:19px}
+@media (max-width:860px){.sp-dau{grid-template-columns:minmax(0,1fr);grid-template-areas:"ten" "mua" "anh";row-gap:16px}.sp-tn{grid-template-columns:minmax(0,1fr)}.sp-goi{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-khoi{margin-top:32px}}
