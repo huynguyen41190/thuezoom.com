@@ -55,101 +55,60 @@ og_description: "Phòng Zoom 100–1000 người, từ 12.000₫. Không cần t
 }
 </script>
 
-
-<section class="hero">
-  <div class="wrap hero-grid">
+<div class="hm">
+<section class="hm-hero">
+  <div class="wrap hm-grid">
     <div>
-      <h1>Thuê Zoom theo giờ, theo ngày. Có link họp sau 1 phút.</h1>
-      <p class="lead">Phòng họp Zoom cho 100 đến 1000 người, không cần tài khoản Zoom. Chọn gói, thanh toán, hệ thống tự tạo phòng và gửi link cho bạn.</p>
-      <p class="price-from">Chỉ từ <strong>{{ ds[0].gia }}</strong> cho {{ ds[0].thoi_gian }}, đã gồm VAT</p>
-      <div class="hero-actions">
-        <a href="https://app.onezoom.vn/create" class="btn btn-primary" data-cta="hero">Thuê phòng Zoom ngay</a>
-        <a href="#bang-gia" class="btn btn-ghost">Xem bảng giá</a>
-      </div>
-      <ul class="assurances">
-        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Không cần tài khoản Zoom</li>
-        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Có hóa đơn VAT</li>
-        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Hỗ trợ 24/7 qua Zalo</li>
-      </ul>
+      <h1>Thuê phòng Zoom theo giờ, có link sau 1 phút</h1>
+      <p class="lead">Cho 100 đến 1000 người. Không cần tài khoản Zoom. Có hóa đơn VAT.</p>
+      <ul class="hm-chips"><li>Hỗ trợ 24/7 qua Zalo</li><li>Giá đã gồm VAT</li><li>Bạn làm chủ phòng</li></ul>
     </div>
-
-    <figure class="ticket" id="ticket" aria-label="Ví dụ thông tin phòng họp bạn nhận được">
-      <div class="ticket-top">
-        <span class="plan">Zoom 300 người · 1 ngày</span>
-        <span class="tag">Ví dụ</span>
+    {% assign chon = ds[2] | default: ds[0] %}
+    <div class="hm-pick">
+      <b>Bạn họp bao nhiêu người?</b>
+      <div class="hm-options">{% for sp in ds %}
+        <button type="button" aria-pressed="{% if sp.url == chon.url %}true{% else %}false{% endif %}" data-price="{{ sp.gia }}" data-note="{{ sp.so_nguoi }} người, {{ sp.thoi_gian }}">{{ sp.so_nguoi }} · {{ sp.thoi_gian }}</button>{% endfor %}
       </div>
-      <div class="ticket-body">
-        <p class="status" id="status" role="status"><span class="dot"></span><span id="status-text">Đang chờ thanh toán…</span></p>
-        <dl class="fields">
-          <div class="field reveal"><dt>Link họp</dt><dd class="link">zoom.us/j/84•••••2715</dd></div>
-          <div class="field reveal"><dt>Meeting ID</dt><dd>84• ••• 2715</dd></div>
-          <div class="field reveal"><dt>Mật khẩu</dt><dd>••••••</dd></div>
-          <div class="field reveal"><dt>Quyền</dt><dd>Chủ phòng (host)</dd></div>
-        </dl>
-      </div>
-      <figcaption class="ticket-bottom"><span>Gửi ngay trên trang đặt phòng</span><span>≈ 1 phút</span></figcaption>
-    </figure>
+      <p class="hm-price"><strong id="hm-gia">{{ chon.gia }}</strong> <span id="hm-note">{{ chon.so_nguoi }} người, {{ chon.thoi_gian }}</span></p>
+      <a href="https://app.onezoom.vn/create" class="btn btn-primary" data-cta="picker">Thuê gói này</a>
+      <a href="https://zalo.me/onezoom" class="hm-ask" data-cta="hero-zalo" rel="noopener">Chưa chắc? Nhắn Zalo tư vấn</a>
+    </div>
   </div>
 </section>
 
-<section class="section section-white" id="cach-thue">
-  <div class="wrap">
-    <h2>Thuê Zoom trong 3 bước</h2>
-    <p class="intro">Không phải đăng ký, không chờ nhân viên duyệt tay.</p>
-    <ol class="steps">
-      <li><h3>Chọn gói</h3><p>Chọn số người tham gia và thời gian dùng: 2 giờ hoặc 1 ngày.</p></li>
-      <li><h3>Thanh toán</h3><p>Thanh toán trên trang đặt phòng. Giá đã gồm VAT, không phát sinh thêm.</p></li>
-      <li><h3>Nhận link họp</h3><p>Hệ thống tự tạo phòng qua API của Zoom và gửi link, ID, mật khẩu cho bạn.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section" id="bang-gia">
+<section class="section section-white" id="bang-gia">
   <div class="wrap">
     <h2>Bảng giá thuê Zoom</h2>
-    <p class="intro">Chọn gói có sức chứa lớn hơn số người dự kiến một chút để không ai bị chặn ngoài phòng.</p>
-    <div class="prices">
-      {% for sp in ds %}
-      <div class="price-row">
-        <div class="cap"><b>{{ sp.so_nguoi }}</b><span>người</span></div>
-        <p class="row-name"><a href="{{ sp.url }}">{{ sp.ten_goi }}</a><small>Dùng trong {{ sp.thoi_gian }}</small></p>
-        <div class="amount">{{ sp.gia }}</div>
-        <a href="https://app.onezoom.vn/create" class="btn btn-primary btn-small" data-cta="price-{{ sp.so_nguoi }}">Thuê gói này</a>
-      </div>
-      {% endfor %}
+    <p class="intro">Chọn gói có sức chứa lớn hơn số người dự kiến một chút.</p>
+    <div class="hm-plans">{% for sp in ds %}
+      {% assign dung = "Đại hội, hội nghị lớn" %}{% if sp.so_nguoi <= 500 %}{% assign dung = "Webinar, sự kiện" %}{% endif %}{% if sp.so_nguoi <= 300 %}{% assign dung = "Đào tạo, hội thảo" %}{% endif %}{% if sp.so_nguoi <= 100 %}{% assign dung = "Lớp học, họp phòng ban" %}{% if sp.thoi_gian contains "giờ" %}{% assign dung = "Họp nhanh, tư vấn" %}{% endif %}{% endif %}
+      <div class="hm-plan">
+        <b>{{ sp.so_nguoi }}</b>
+        <span>người · {{ sp.thoi_gian }}</span>
+        <strong>{{ sp.gia }}</strong>
+        <span>{{ sp.phu_hop | default: dung }}</span>
+        <a href="{{ sp.url }}">Xem chi tiết</a>
+        <a href="https://app.onezoom.vn/create" class="btn btn-ghost btn-small" data-cta="price-{{ sp.so_nguoi }}">Thuê ngay</a>
+      </div>{% endfor %}
     </div>
     <p class="price-note">Giá đã gồm VAT. Doanh nghiệp cần hóa đơn hoặc thuê nhiều ngày, <a href="https://zalo.me/onezoom" data-cta="price-zalo" rel="noopener">nhắn Zalo để được báo giá</a>.</p>
   </div>
 </section>
 
-<section class="section section-white" id="chon-goi">
+<section class="section hm-dark" id="cach-thue">
   <div class="wrap">
-    <h2>Nên thuê Zoom bao nhiêu người?</h2>
-    <p class="intro">Gợi ý theo cách khách hàng của chúng tôi thường dùng.</p>
-    <div class="uses">
-      <div class="use"><h3>Lớp học, họp nhóm</h3><p class="fit">Zoom 100</p><p>Lớp học online, họp phòng ban, phỏng vấn, buổi tư vấn.</p></div>
-      <div class="use"><h3>Đào tạo, hội thảo</h3><p class="fit">Zoom 300</p><p>Đào tạo nội bộ, hội thảo chuyên đề, sinh hoạt câu lạc bộ.</p></div>
-      <div class="use"><h3>Webinar, sự kiện</h3><p class="fit">Zoom 500</p><p>Webinar bán hàng, ra mắt sản phẩm, lễ tổng kết trực tuyến.</p></div>
-      <div class="use"><h3>Đại hội, hội nghị lớn</h3><p class="fit">Zoom 1000</p><p>Đại hội cổ đông, hội nghị toàn hệ thống, sự kiện đông người.</p></div>
-    </div>
+    <h2>3 bước là có phòng</h2>
+    <ol class="steps">
+      <li><h3>Chọn gói</h3><p>Theo số người và thời gian dùng.</p></li>
+      <li><h3>Thanh toán</h3><p>Trên trang đặt phòng, giá đã gồm VAT.</p></li>
+      <li><h3>Vào họp</h3><p>Nhận link, ID và mật khẩu.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="section" id="danh-gia">
+<section class="section" id="hoi-dap">
   <div class="wrap">
-    <h2>Khách hàng nói gì</h2>
-    <p class="intro">Từ các trung tâm đào tạo, doanh nghiệp và giảng viên đang thuê Zoom tại đây.</p>
-    <ul class="quotes">
-      <li><figure><div class="stars" aria-label="5 sao">★★★★★</div><blockquote>“Dễ dùng, hỗ trợ nhanh.”</blockquote><figcaption>Trung tâm đào tạo</figcaption></figure></li>
-      <li><figure><div class="stars" aria-label="5 sao">★★★★★</div><blockquote>“Giá rẻ, ổn định.”</blockquote><figcaption>Doanh nghiệp SME</figcaption></figure></li>
-      <li><figure><div class="stars" aria-label="5 sao">★★★★★</div><blockquote>“Có phòng ngay, rất tiện.”</blockquote><figcaption>Giảng viên online</figcaption></figure></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section section-white" id="hoi-dap">
-  <div class="wrap">
-    <h2>Câu hỏi thường gặp khi thuê Zoom</h2>
+    <h2>Câu hỏi thường gặp</h2>
     <div class="faq">
       <details open><summary>Thuê Zoom có cần tài khoản Zoom không?</summary><p>Không cần. Sau khi thanh toán bạn nhận link phòng họp, ID và mật khẩu để dùng ngay.</p></details>
       <details><summary>Sau khi thanh toán bao lâu thì có phòng?</summary><p>Hệ thống tạo phòng tự động qua API của Zoom, thường có link trong khoảng 1 phút sau khi thanh toán.</p></details>
@@ -160,19 +119,7 @@ og_description: "Phòng Zoom 100–1000 người, từ 12.000₫. Không cần t
     </div>
   </div>
 </section>
-
-<section class="section" id="lien-he">
-  <div class="wrap">
-    <div class="closing">
-      <div>
-        <h2>Cần phòng họp ngay hôm nay?</h2>
-        <p>Đặt phòng trong 1 phút, hoặc nhắn Zalo nếu bạn cần tư vấn chọn gói.</p>
-      </div>
-      <div class="closing-actions">
-        <a href="https://zalo.me/onezoom" class="btn btn-ghost" data-cta="closing-zalo" rel="noopener">Chat Zalo</a>
-        <a href="https://app.onezoom.vn/create" class="btn btn-primary" data-cta="closing">Thuê phòng Zoom ngay</a>
-      </div>
-    </div>
+<div class="wrap">
     {% if site.data.lienhe.link_form != "" %}
     <form class="card lead-form" action="{{ site.data.lienhe.link_form }}" method="POST">
       <input type="checkbox" name="botcheck" style="display:none">
@@ -183,6 +130,17 @@ og_description: "Phòng Zoom 100–1000 người, từ 12.000₫. Không cần t
       <button class="btn btn-primary" type="submit">Gửi</button>
     </form>
     {% endif %}
-  </div>
-</section>
-
+</div>
+</div>
+<script>
+(function(){
+  var nut = document.querySelectorAll('.hm-options button');
+  nut.forEach(function(b){
+    b.addEventListener('click', function(){
+      nut.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      document.getElementById('hm-gia').textContent = b.dataset.price;
+      document.getElementById('hm-note').textContent = b.dataset.note;
+    });
+  });
+})();
+</script>
