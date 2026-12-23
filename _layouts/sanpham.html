@@ -5,6 +5,6 @@ layout: default
   <h1>{{ page.title }}</h1>
   <p><b>{{ page.gia }}</b></p>
   {% if page.anh %}<img src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
-  {{ content }}
+  {% include noidung.html %}
   <a class="btn btn-primary" data-cta="product" href="https://app.onezoom.vn/create">Thuê ngay</a>
 </article></div>
