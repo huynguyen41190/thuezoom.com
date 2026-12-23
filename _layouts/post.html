@@ -10,6 +10,7 @@ layout: default
   {% if page.anh and page.anh != "" %}<img class="bl-cover" src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
   <div class="bl-body">{% include noidung.html %}</div>
 </article>
+{% include sidebar.html %}
 <script id="toc-js">
 (function(){
   var bai = document.querySelector('.with-side article');
@@ -30,8 +31,17 @@ layout: default
     li.appendChild(a);
     nav.lastChild.appendChild(li);
   });
-  bai.querySelector('.bl-body').insertAdjacentElement('beforebegin', nav);
+  var than = bai.querySelector('.bl-body');
+  var cot = document.querySelector('.side');
+  var hop = document.createElement('div');
+  hop.className = 'card side-toc';
+  var rong = window.matchMedia('(min-width: 901px)');
+  function dat() {
+    if (rong.matches && cot) { hop.appendChild(nav); cot.appendChild(hop); }
+    else { than.insertAdjacentElement('beforebegin', nav); hop.remove(); }
+  }
+  dat();
+  rong.addEventListener('change', dat);
 })();
 </script>
-{% include sidebar.html %}
 </div>
