@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="/assets/san-pham-mau.css?v={{ site.time | date: '%s' }}">
+<div class="wrap page sp">
+  <nav class="sp-moc" aria-label="Chọn số người">{% for m in page.cac_moc %}<a href="{{ m.url }}"{% if m.so == page.so %} aria-current="page"{% endif %}>{{ m.so }} người</a>{% endfor %}</nav>
+  <header class="sp-ten">
+    <h1>Thuê Zoom {{ page.so }} người.</h1>
+    <p>{{ page.mo }}</p>
+    <div class="sp-nut">
+      <a class="btn btn-primary" href="#gia">Xem giá ›</a>
+      <a class="btn sp-vien" href="{{ site.data.cauhinh.zalo }}" rel="noopener">Cần tư vấn? Nhắn Zalo</a>
+    </div>
+  </header>
+
+  <div id="gia">{% assign ds = site.sanpham | where: "so_nguoi", page.so | sort: "thu_tu" %}{% for g in ds %}
+    <section class="sp-the">
+      <div class="sp-trai">
+        <h2>Gói {{ g.thoi_gian }}</h2>
+        <p class="sp-mota">{% if g.thoi_gian == "2 giờ" %}Cho một buổi học, họp hoặc phỏng vấn ngắn.{% else %}Dùng 24 giờ tính từ lúc tạo phòng thành công, hợp sự kiện dài hoặc nhiều buổi trong ngày.{% endif %}</p>
+        <a class="btn btn-primary" href="https://app.onezoom.vn/create">Thuê gói {{ g.thoi_gian }} ›</a>
+      </div>
+      <div class="sp-phai">
+        <p class="sp-gia"><strong>{{ g.gia }}</strong> / {{ g.thoi_gian }}</p>
+        <p class="sp-nho">Đã gồm VAT, có xuất hóa đơn</p>
+      </div>
+    </section>{% endfor %}
+  </div>
+
+  <section class="sp-khoi">
+    <h2>Phòng {{ page.so }} người hợp với</h2>
+    <ul class="sp-tn">{% for d in page.dung %}<li><b>{{ d[0] }}</b><span>{{ d[1] }}</span></li>{% endfor %}</ul>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>Tính năng có sẵn</h2>
+    <ul class="sp-tn">
+      <li><b>Họp quá 40 phút</b><span>Dùng trọn thời gian của gói.</span></li>
+      <li><b>Ghi hình</b><span>Lưu lại buổi học, buổi họp.</span></li>
+      <li><b>Chia phòng nhỏ</b><span>Chia nhóm thảo luận trong buổi.</span></li>
+    </ul>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>3 bước là có phòng</h2>
+    <ol class="sp-tn sp-buoc">
+      <li><b>Chọn gói</b><span>Bấm nút thuê ở bảng giá.</span></li>
+      <li><b>Thanh toán</b><span>Nạp số dư bằng mã QR rồi thanh toán.</span></li>
+      <li><b>Vào họp</b><span>Nhận link, ID và mật khẩu.</span></li>
+    </ol>
+  </section>
+
+  <section class="sp-khoi">
+    <h2>Câu hỏi thường gặp</h2>
+    <div class="faq">{% for h in page.hoi %}
+      <details><summary>{{ h[0] }}</summary><p>{{ h[1] }}</p></details>{% endfor %}
+    </div>
+  </section>
+</div>
