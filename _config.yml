@@ -15,3 +15,5 @@ defaults:
     values: { layout: sanpham }
   - scope: { path: "", type: chuyenmuc }
     values: { layout: chuyenmuc }
+  - scope: { path: "trang" }
+    values: { layout: trang-tinh }
