@@ -23,4 +23,4 @@ Chọn gói và thanh toán từ số dư. Phòng được tạo tự động, t
 
 Chọn lấy hóa đơn VAT khi tạo phòng. Giá niêm yết đã gồm VAT.
 
-Xem thêm [chính sách thanh toán và hoàn tiền](/thanh-toan-hoan-tien/).
+Xem thêm [chính sách thanh toán và hoàn tiền](/thanh-toan-hoan-tien).
