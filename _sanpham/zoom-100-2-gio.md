@@ -1,4 +1,5 @@
 ---
+published: true
 title: "Thuê Zoom 100 người 2 giờ"
 gia: "12.000₫"
 thu_tu: 1
