@@ -1,0 +1,10 @@
+{% assign b = include.b %}{% assign cm_ten = "" %}{% for c in site.chuyenmuc %}{% assign f = c.path | split: "/" | last %}{% if f == b.chuyenmuc %}{% assign cm_ten = c.title %}{% endif %}{% endfor %}
+<article class="bl-card">
+  {% if b.anh and b.anh != "" %}<img class="bl-thumb" src="{{ b.anh }}" alt="" loading="lazy">{% else %}<div class="bl-thumb bl-thumb-chu" aria-hidden="true">{{ cm_ten | default: "ThueZoom" }}</div>{% endif %}
+  <div class="bl-card-in">
+    {% if cm_ten != "" %}<span class="bl-tag">{{ cm_ten }}</span>{% endif %}
+    <h2><a href="{{ b.url }}">{{ b.title }}</a></h2>
+    {% if b.description %}<p>{{ b.description | strip_html | truncate: 120 }}</p>{% endif %}
+    <small>{{ b.date | date: "%d/%m/%Y" }}</small>
+  </div>
+</article>
