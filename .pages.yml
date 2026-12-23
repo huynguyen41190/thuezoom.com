@@ -49,6 +49,7 @@ content:
     view: { primary: title }
     fields:
       - { name: title, label: Tên chuyên mục, type: string, required: true }
+      - { name: slug, label: Đường dẫn (URL), description: "Để trống, hệ thống tự tạo sau 1–2 phút. Đổi tên chuyên mục không đổi URL. Đổi URL đã đăng thì link cũ báo 404", type: string }
       - { name: description, label: Mô tả SEO, type: text }
       - { name: body, label: Giới thiệu, type: rich-text }
   - name: menu
