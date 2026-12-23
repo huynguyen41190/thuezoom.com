@@ -1,15 +1,16 @@
 ---
 layout: default
 ---
-<div class="wrap page with-side"><div class="card">
-  <h1>{{ page.title }}</h1>
-  {% include noidung.html %}
-  {% assign ten_file = page.path | split: "/" | last %}
-  <ul>
-  {% for b in site.posts %}{% if b.chuyenmuc == ten_file %}
-    <li><a href="{{ b.url }}">{{ b.title }}</a></li>
-  {% endif %}{% endfor %}
-  </ul>
+<div class="wrap page with-side"><div class="bl-main">
+  <header class="bl-head">
+    <nav class="bl-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/blog/">Bài viết</a></nav>
+    <h1>{{ page.title }}</h1>
+    <div class="bl-intro">{% include noidung.html %}</div>
+    <nav class="bl-chips" aria-label="Chuyên mục"><a href="/blog/">Tất cả</a>{% assign cms = site.chuyenmuc | sort: "title" %}{% for c in cms %}<a href="{{ c.url }}"{% if c.url == page.url %} aria-current="page"{% endif %}>{{ c.title }}</a>{% endfor %}</nav>
+  </header>
+  {% assign ten_file = page.path | split: "/" | last %}{% assign ds = site.posts | where: "chuyenmuc", ten_file %}
+  <div class="bl-grid">{% for b in ds %}{% include the-bai.html b=b %}{% endfor %}</div>
+  {% if ds.size == 0 %}<p>Chuyên mục này chưa có bài.</p>{% endif %}
 </div>
 {% include sidebar.html %}
 </div>
