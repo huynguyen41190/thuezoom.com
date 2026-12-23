@@ -1,0 +1,6 @@
+muc:
+  - { ten: "Cách thuê", link: "/#cach-thue" }
+  - { ten: "Bảng giá", link: "/#bang-gia" }
+  - { ten: "Hỏi đáp", link: "/#hoi-dap" }
+  - { ten: "Bài viết", link: "/blog/" }
+  - { ten: "Chat Zalo", link: "https://zalo.me/onezoom" }
