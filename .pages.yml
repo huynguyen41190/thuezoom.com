@@ -89,3 +89,19 @@ content:
     path: _data/lienhe.yml
     fields:
       - { name: link_form, label: "Link Apps Script (/exec)", type: string }
+  - name: banggia
+    label: Bảng giá (bản thử)
+    type: file
+    path: _data/gia_mau.json
+    format: json
+    fields:
+      - name: hang
+        label: Mốc thời gian
+        type: object
+        list: true
+        fields:
+          - { name: tg, label: "Thời gian (vd: 2 ngày)", type: string }
+          - { name: n100, label: Giá 100 người, description: "Gõ số có dấu chấm, vd 39.000. Bỏ trống nếu không bán", type: string }
+          - { name: n300, label: Giá 300 người, type: string }
+          - { name: n500, label: Giá 500 người, type: string }
+          - { name: n1000, label: Giá 1000 người, type: string }
