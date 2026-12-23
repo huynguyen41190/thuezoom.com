@@ -10,6 +10,8 @@ content:
     view: { primary: title }
     fields:
       - { name: title, label: Tiêu đề, type: string, required: true }
+      - { name: published, label: Đăng công khai, type: boolean, default: true }
+      - { name: noindex, label: Không cho Google index, type: boolean, default: false }
       - { name: date, label: Ngày đăng, type: date }
       - name: chuyenmuc
         label: Chuyên mục
@@ -25,6 +27,8 @@ content:
     view: { primary: title }
     fields:
       - { name: title, label: Tên gói, type: string, required: true }
+      - { name: published, label: Đăng công khai, type: boolean, default: true }
+      - { name: noindex, label: Không cho Google index, type: boolean, default: false }
       - { name: gia, label: Giá, type: string }
       - { name: so_nguoi, label: Số người, type: number }
       - { name: ten_goi, label: Tên trên bảng giá, type: string }
