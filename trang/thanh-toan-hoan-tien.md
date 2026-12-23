@@ -1,7 +1,7 @@
 ---
 title: "Thanh toán và hoàn tiền"
 description: "Cách thanh toán, xuất hóa đơn VAT, bảo hành và hoàn tiền khi thuê phòng Zoom tại ThueZoom.com."
-permalink: /thanh-toan-hoan-tien/
+permalink: /thanh-toan-hoan-tien
 published: true
 noindex: false
 ---
