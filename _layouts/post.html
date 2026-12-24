@@ -6,8 +6,8 @@ layout: default
   <nav class="bl-crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/blog">Bài viết</a>{% if cm %} › <a href="{{ cm.url }}">{{ cm.title }}</a>{% endif %}</nav>
   <h1>{{ page.title }}</h1>
   {% assign phut = content | strip_html | number_of_words | divided_by: 250 | plus: 1 %}
-  <div class="bl-meta">{{ page.date | date: "%d/%m/%Y" }} · Đăng bởi {% if page.tac_gia and page.tac_gia != "Đội ngũ ThueZoom.com" %}{{ page.tac_gia | escape }}{% else %}<a href="/tac-gia">Đội ngũ ThueZoom.com</a>{% endif %} · {{ phut }} phút đọc</div>
-  {% if page.anh and page.anh != "" %}<img class="bl-cover" src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
+  <div class="bl-meta">{{ page.date | date: "%d/%m/%Y" }}{% if page.cap_nhat and page.cap_nhat != "" %} · Cập nhật {{ page.cap_nhat | date: "%d/%m/%Y" }}{% endif %} · Đăng bởi {% if page.tac_gia and page.tac_gia != "Đội ngũ ThueZoom.com" %}{{ page.tac_gia | escape }}{% else %}<a href="/tac-gia">Đội ngũ ThueZoom.com</a>{% endif %} · {{ phut }} phút đọc</div>
+  {% if page.anh and page.anh != "" %}<img class="bl-cover" src="{{ page.anh }}" alt="{{ page.anh_alt | default: page.title | escape }}">{% endif %}
   <div class="bl-body">{% include noidung.html %}</div>
 </article>
 {% include sidebar.html %}
