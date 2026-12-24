@@ -1,0 +1,40 @@
+---
+layout: default
+title: "Bản mẫu form liên hệ | ThueZoom.com"
+description: "Trang xem thử form liên hệ."
+permalink: /mau-lien-he
+noindex: true
+---
+<style>
+.fl{max-width:560px}.fl label{display:block;font-weight:600;margin:0 0 14px}
+.fl input:not([name=botcheck]),.fl select,.fl textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:400;background:#fff}
+.fl .btn{width:100%}.fl-kq{margin:12px 0 0;font-weight:600}
+</style>
+<div class="wrap page fl">
+  <h1>Liên hệ tư vấn</h1>
+  <p>Để lại số điện thoại, ThueZoom sẽ liên hệ tư vấn gói phù hợp. Cần gấp, bạn <a href="{{ site.data.cauhinh.zalo }}" rel="noopener">nhắn Zalo</a>.</p>
+  <form class="card" id="form-lh" data-link="{{ site.data.lienhe.link_form | escape }}">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
+    <label>Họ tên<input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+ .]{9,15}" required></label>
+    <label>Gói quan tâm<select name="goi"><option>Chưa rõ, cần tư vấn</option><option>100 người</option><option>300 người</option><option>500 người</option><option>1000 người</option></select></label>
+    <label>Nội dung (không bắt buộc)<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+    <p><small>Thông tin chỉ dùng để liên hệ tư vấn. <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a>.</small></p>
+    <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
+    <p class="fl-kq" role="status"></p>
+  </form>
+</div>
+<script>
+(function(){
+  var f = document.getElementById('form-lh'), kq = f.querySelector('.fl-kq'), nut = f.querySelector('button');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!f.dataset.link) { kq.textContent = 'Bản mẫu: form chưa được nối nên thông tin chưa gửi đi đâu.'; return; }
+    nut.disabled = true; kq.textContent = 'Đang gửi...';
+    fetch(f.dataset.link, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) })
+      .then(function(){ f.reset(); kq.textContent = 'Đã gửi. Chúng tôi sẽ liên hệ bạn sớm.'; })
+      .catch(function(){ kq.textContent = 'Chưa gửi được. Bạn vui lòng nhắn Zalo giúp.'; })
+      .then(function(){ nut.disabled = false; });
+  });
+})();
+</script>
