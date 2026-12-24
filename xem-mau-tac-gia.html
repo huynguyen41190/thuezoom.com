@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Bản mẫu trang tác giả (dữ liệu thử) | ThueZoom.com"
+description: "Trang xem thử, toàn bộ là dữ liệu test."
+permalink: /mau-tac-gia
+noindex: true
+---
+<style>
+.tg{max-width:760px}.tg .card{margin-bottom:16px}
+.tg-dau{display:flex;gap:16px;align-items:center}
+.tg-anh{width:88px;height:88px;border-radius:50%;background:#E4ECF7;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;flex:none}
+.tg-dau h1{margin:0}.tg-dau p{margin:4px 0 0;color:var(--ink-soft)}
+</style>
+<div class="wrap page tg">
+  <p class="card"><b>Bản mẫu, dữ liệu thử.</b> Tên, kinh nghiệm và ảnh dưới đây không phải thật.</p>
+  <h2>Dòng tác giả trong bài viết</h2>
+  <div class="card"><div class="bl-meta">24/12/2026 · Đăng bởi <a href="#trang-tac-gia">Nguyễn Văn A (mẫu)</a> · 3 phút đọc</div></div>
+  <h2 id="trang-tac-gia">Trang tác giả</h2>
+  <div class="card">
+    <div class="tg-dau">
+      <div class="tg-anh" aria-hidden="true">NA</div>
+      <div><h1>Nguyễn Văn A (mẫu)</h1><p>Phụ trách nội dung tại ThueZoom.com</p></div>
+    </div>
+    <p>Nội dung mẫu: 3 năm hỗ trợ khách tổ chức lớp học và họp trực tuyến trên Zoom. Chỗ này ghi kinh nghiệm thật của người viết.</p>
+    <p><b>Chuyên viết về:</b> chọn gói Zoom, chuẩn bị lớp học online, xử lý lỗi khi đang họp.</p>
+    <p>Thấy bài có chỗ chưa đúng? <a href="{{ site.data.cauhinh.zalo }}" rel="noopener">Nhắn Zalo</a>.</p>
+  </div>
+  <div class="card"><h2>Bài đã viết</h2>
+    <ul>{% for p in site.posts limit:3 %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+  </div>
+</div>
