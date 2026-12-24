@@ -10,13 +10,13 @@ content:
     view: { primary: title }
     fields:
       - { name: title, label: Tiêu đề, type: string, required: true }
+      - { name: body, label: Nội dung, type: rich-text }
+      - { name: anh, label: Ảnh đại diện, description: "Không bắt buộc. Ảnh ngang 1200 × 675 px, dưới 300 KB", type: image }
+      - { name: anh_alt, label: Mô tả ảnh (alt), description: "Tả ngắn nội dung ảnh đại diện. Để trống thì lấy tiêu đề", type: string }
       - name: chuyenmuc
         label: Chuyên mục
         type: reference
         options: { collection: chuyenmuc, value: "{name}", label: "{title}", search: "title" }
-      - { name: anh, label: Ảnh đại diện, description: "Không bắt buộc. Ảnh ngang 1200 × 675 px, dưới 300 KB", type: image }
-      - { name: anh_alt, label: Mô tả ảnh (alt), description: "Tả ngắn nội dung ảnh đại diện. Để trống thì lấy tiêu đề", type: string }
-      - { name: body, label: Nội dung, type: rich-text }
       - { name: seo_title, label: Tiêu đề SEO, description: "Tiêu đề hiện trên Google, nên dưới 60 ký tự. Để trống thì lấy tiêu đề thường", type: string }
       - { name: description, label: Mô tả SEO, type: text }
       - { name: slug, label: Đường dẫn (URL), description: "Bài mới: để trống, hệ thống tự tạo từ tiêu đề. Sửa tiêu đề không đổi URL. Chỉ nhập khi muốn đổi URL (gõ không dấu, nối bằng -). Đổi URL đã đăng thì link cũ báo 404", type: string }
@@ -33,13 +33,13 @@ content:
     view: { primary: title }
     fields:
       - { name: title, label: Tên gói, type: string, required: true }
+      - { name: body, label: Mô tả, type: rich-text }
+      - { name: anh, label: Ảnh, type: image }
+      - { name: anh_alt, label: Mô tả ảnh (alt), description: "Tả ngắn nội dung ảnh đại diện. Để trống thì lấy tiêu đề", type: string }
       - { name: gia, label: Giá, type: string }
       - { name: so_nguoi, label: Số người, type: number }
       - { name: thoi_gian, label: Thời gian dùng, type: string }
       - { name: ten_goi, label: Tên trên bảng giá, type: string }
-      - { name: anh, label: Ảnh, type: image }
-      - { name: anh_alt, label: Mô tả ảnh (alt), description: "Tả ngắn nội dung ảnh đại diện. Để trống thì lấy tiêu đề", type: string }
-      - { name: body, label: Mô tả, type: rich-text }
       - { name: seo_title, label: Tiêu đề SEO, description: "Tiêu đề hiện trên Google, nên dưới 60 ký tự. Để trống thì lấy tiêu đề thường", type: string }
       - { name: description, label: Mô tả SEO, type: text }
       - { name: slug, label: Đường dẫn (URL), description: "Bài mới: để trống, hệ thống tự tạo từ tiêu đề. Sửa tiêu đề không đổi URL. Chỉ nhập khi muốn đổi URL (gõ không dấu, nối bằng -). Đổi URL đã đăng thì link cũ báo 404", type: string }
