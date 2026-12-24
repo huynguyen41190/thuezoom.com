@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ page.title | escape }}</title>
+<title>{{ page.seo_title | default: page.title | escape }}</title>
 {% assign mo_ta = page.description %}{% if page.layout == "chuyenmuc" %}{% assign mo_ta_chung = "Bài viết chuyên mục " | append: page.title | append: " tại ThueZoom.com." %}{% assign mo_ta = page.description | default: mo_ta_chung %}{% endif %}
 <meta name="description" content="{{ mo_ta | escape }}">
 <link rel="canonical" href="https://thuezoom.com{{ page.url }}">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="ThueZoom.com">
 <meta property="og:url" content="https://thuezoom.com{{ page.url }}">
-<meta property="og:title" content="{{ page.og_title | default: page.title | escape }}">
+<meta property="og:title" content="{{ page.og_title | default: page.seo_title | default: page.title | escape }}">
 <meta property="og:description" content="{{ page.og_description | default: page.description | escape }}">
 {% assign anh_cs = page.anh | default: "" %}{% if anh_cs == "" or anh_cs contains ".svg" %}<meta property="og:image" content="https://thuezoom.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
