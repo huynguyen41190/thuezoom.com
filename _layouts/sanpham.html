@@ -21,7 +21,7 @@ layout: default
         <div><dt>Hỗ trợ</dt><dd>24/7 qua Zalo</dd></div>
       </dl>
     </aside>
-    {% if page.anh and page.anh != "" %}<img class="sp-anh" src="{{ page.anh }}" alt="{{ page.title | escape }}">{% endif %}
+    {% if page.anh and page.anh != "" %}<img class="sp-anh" src="{{ page.anh }}" alt="{{ page.anh_alt | default: page.title | escape }}">{% endif %}
   </div>
 
   <section class="sp-khoi">
