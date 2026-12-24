@@ -6,22 +6,24 @@ permalink: /mau-lien-he
 noindex: true
 ---
 <style>
-.fl{max-width:560px}.fl label{display:block;font-weight:600;margin:0 0 14px}
-.fl input:not([name=botcheck]),.fl select,.fl textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:400;background:#fff}
-.fl .btn{width:100%}.fl-kq{margin:12px 0 0;font-weight:600}
+.fl{max-width:520px;padding-top:14px;padding-bottom:14px}.fl h1{font-size:22px;margin:0 0 4px}
+.fl .fl-mo{margin:0 0 10px;font-size:14px}.fl .card{padding:14px}
+.fl input:not([name=botcheck]),.fl select,.fl textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+.fl textarea{resize:vertical}.fl .btn{width:100%}
+.fl-ghi{margin:8px 0 0;font-size:12px;color:var(--ink-soft);text-align:center}.fl-kq{margin:6px 0 0;font-size:14px;font-weight:600}.fl-kq:empty{display:none}
 </style>
 <div class="wrap page fl">
   <h1>Liên hệ tư vấn</h1>
-  <p>Để lại số điện thoại, ThueZoom sẽ liên hệ tư vấn gói phù hợp. Cần gấp, bạn <a href="{{ site.data.cauhinh.zalo }}" rel="noopener">nhắn Zalo</a>.</p>
+  <p class="fl-mo">Cần gấp? <a href="{{ site.data.cauhinh.zalo }}" rel="noopener">Nhắn Zalo</a>.</p>
   <form class="card" id="form-lh" data-link="{{ site.data.lienhe.link_form | escape }}">
     <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
-    <label>Họ tên<input name="name" autocomplete="name" maxlength="100" required></label>
-    <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+ .]{9,15}" required></label>
-    <label>Gói quan tâm<select name="goi"><option>Chưa rõ, cần tư vấn</option><option>100 người</option><option>300 người</option><option>500 người</option><option>1000 người</option></select></label>
-    <label>Nội dung (không bắt buộc)<textarea name="message" rows="3" maxlength="1000"></textarea></label>
-    <p><small>Thông tin chỉ dùng để liên hệ tư vấn. <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a>.</small></p>
+    <input name="name" aria-label="Họ tên" placeholder="Họ tên" autocomplete="name" maxlength="100" required>
+    <input name="phone" type="tel" aria-label="Số điện thoại" placeholder="Số điện thoại" autocomplete="tel" pattern="[0-9+ .]{9,15}" required>
+    <select name="goi" aria-label="Gói quan tâm"><option value="Chưa rõ, cần tư vấn">Gói quan tâm: chưa rõ</option><option>100 người</option><option>300 người</option><option>500 người</option><option>1000 người</option></select>
+    <textarea name="message" rows="2" aria-label="Nội dung" placeholder="Nội dung (không bắt buộc)" maxlength="1000"></textarea>
     <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
     <p class="fl-kq" role="status"></p>
+    <p class="fl-ghi">Thông tin chỉ dùng để tư vấn. <a href="/chinh-sach-bao-mat">Bảo mật</a>.</p>
   </form>
 </div>
 <script>
